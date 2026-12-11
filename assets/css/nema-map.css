@@ -55,7 +55,7 @@
 }
 
 .map-filter__dot--zonal {
-  background: #008751;
+  background: #009030; /* NEMA logo green */
 }
 
 .map-filter__dot--operations {
@@ -89,8 +89,8 @@
   display: block;
   width: 24px;
   height: 30px;
-  color: var(--pin-color, #008751);
-  filter: drop-shadow(0 3px 5px rgba(4, 24, 16, 0.32));
+  color: var(--pin-color, #2ea8f0);
+  filter: drop-shadow(0 3px 5px rgba(4, 17, 24, 0.32));
   transition: transform 0.18s var(--ease);
 }
 
@@ -169,7 +169,7 @@
 
 .map-frame__canvas {
   background:
-    radial-gradient(120% 120% at 20% 10%, rgba(0, 135, 81, 0.12), transparent 55%),
+    radial-gradient(120% 120% at 20% 10%, rgba(0, 86, 135, 0.12), transparent 55%),
     var(--surface-2);
 }
 
@@ -245,7 +245,7 @@
 }
 
 .map-legend__dot--zonal {
-  background: #008751;
+  background: #009030; /* NEMA logo green */
 }
 
 .map-legend__dot--operations {
@@ -306,7 +306,7 @@
 
 .nema-info__title {
   margin: 0 0 0.35rem;
-  color: #0b3d2c;
+  color: #0b2b3d;
   font-size: 0.98rem;
   line-height: 1.25;
 }
@@ -325,7 +325,7 @@
 }
 
 .nema-info__links a {
-  color: #00734d;
+  color: #004973;
 }
 
 @media (max-width: 860px) {
@@ -373,7 +373,7 @@
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   background: #f8fafc;
-  color: #0b3d2c;
+  color: #0b2b3d;
   font: inherit;
   font-size: 0.75rem;
   font-weight: 700;
@@ -382,6 +382,6 @@
 }
 
 .nema-info__also-btn:hover {
-  border-color: #00734d;
-  background: #ecfdf5;
+  border-color: #004973;
+  background: #ecf2fd;
 }

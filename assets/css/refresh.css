@@ -52,52 +52,52 @@
   color-scheme: light;
 
   /* Brand — Nigerian flag green */
-  --brand-50: #e9f5ee;
-  --brand-100: #cfead9;
-  --brand-200: #a4d8bc;
-  --brand-300: #6ec196;
-  --brand-400: #2fa171;
-  --brand-500: #008751;
-  --brand-600: #007246;
-  --brand-700: #005c39;
-  --brand-800: #0a452f;
-  --brand-900: #0b3224;
+  --brand-50: #e9edf5;
+  --brand-100: #cfd9ea;
+  --brand-200: #a4b7d8;
+  --brand-300: #6ea3c1;
+  --brand-400: #2f77a1;
+  --brand-500: #2ea8f0;
+  --brand-600: #004872;
+  --brand-700: #005c9e;
+  --brand-800: #0a2f45;
+  --brand-900: #0b2432;
 
   /* Neutrals — warm paper, cool ink */
-  --ink-900: #101c16;
-  --ink-800: #182720;
-  --ink-700: #26382e;
-  --ink-600: #3c5045;
-  --ink-500: #586c61;
-  --ink-400: #7c8d82;
-  --ink-300: #a9b7ae;
-  --ink-200: #d3ded7;
-  --ink-100: #e8eee9;
+  --ink-900: #10181c;
+  --ink-800: #182227;
+  --ink-700: #263138;
+  --ink-600: #3c4950;
+  --ink-500: #585f6c;
+  --ink-400: #7c828d;
+  --ink-300: #a9aeb7;
+  --ink-200: #d3d7de;
+  --ink-100: #e8eaee;
   --ink-50: #f4f7f3;
 
   --bg: #f6f6f1;
   --surface: #ffffff;
   --surface-2: #fbfbf7;
-  --border: #e0e5df;
-  --border-strong: #c8d3ca;
+  --border: #dfe1e5;
+  --border-strong: #c8ccd3;
 
-  --text: #14221b;
-  --text-muted: #55675c;
+  --text: #141d22;
+  --text-muted: #555c67;
   --text-inverse: #ffffff;
 
-  --brand-solid: #008751;
-  --brand-solid-hover: #006b40;
+  --brand-solid: #2ea8f0;
+  --brand-solid-hover: #00446b;
   --on-brand: #ffffff;
-  --link: #006b42;
-  --link-hover: #004e30;
+  --link: #00446b;
+  --link-hover: #00314e;
 
-  --ring: rgba(0, 135, 81, 0.3);
+  --ring: rgba(0, 86, 135, 0.3);
 
   /* Flatter, paper-like depth */
-  --shadow-xs: 0 1px 1px rgba(16, 32, 24, 0.04);
-  --shadow-sm: 0 1px 2px rgba(16, 32, 24, 0.06), 0 1px 1px rgba(16, 32, 24, 0.03);
-  --shadow-md: 0 12px 28px -18px rgba(16, 32, 24, 0.32), 0 2px 4px rgba(16, 32, 24, 0.05);
-  --shadow-lg: 0 28px 56px -30px rgba(16, 32, 24, 0.42);
+  --shadow-xs: 0 1px 1px rgba(16, 26, 32, 0.04);
+  --shadow-sm: 0 1px 2px rgba(16, 26, 32, 0.06), 0 1px 1px rgba(16, 26, 32, 0.03);
+  --shadow-md: 0 12px 28px -18px rgba(16, 26, 32, 0.32), 0 2px 4px rgba(16, 26, 32, 0.05);
+  --shadow-lg: 0 28px 56px -30px rgba(16, 26, 32, 0.42);
 
   /* Crisper corners */
   --radius-xs: 3px;
@@ -127,32 +127,32 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #0a120e;
-  --surface: #101b15;
-  --surface-2: #0c1611;
-  --border: #22332a;
-  --border-strong: #35493e;
+  --bg: #0a0f12;
+  --surface: #10171b;
+  --surface-2: #0c1216;
+  --border: #222d33;
+  --border-strong: #354249;
 
-  --text: #e7efe9;
-  --text-muted: #a3b3a8;
-  --text-inverse: #08110c;
+  --text: #e7eaef;
+  --text-muted: #a3a9b3;
+  --text-inverse: #080e11;
 
-  --brand-50: #0c2a1c;
-  --brand-100: #103824;
-  --brand-200: #1a5336;
-  --brand-300: #2f7d55;
-  --brand-400: #42a675;
-  --brand-500: #4cc08a;
-  --brand-600: #66cfa0;
-  --brand-700: #8fdcb5;
-  --brand-800: #b9ecd2;
-  --brand-900: #d9f6e6;
+  --brand-50: #0c1f2a;
+  --brand-100: #102938;
+  --brand-200: #1a3e53;
+  --brand-300: #2f607d;
+  --brand-400: #4281a6;
+  --brand-500: #4c95c0;
+  --brand-600: #66a9cf;
+  --brand-700: #8fc0dc;
+  --brand-800: #b9ccec;
+  --brand-900: #d9e4f6;
 
   /* Dark enough that white button/label text still clears WCAG AA. */
-  --brand-solid: #0c6f45;
-  --brand-solid-hover: #0f8455;
-  --link: #7dd3a8;
-  --link-hover: #a4e6c4;
+  --brand-solid: #0c4b6f;
+  --brand-solid-hover: #0f5984;
+  --link: #7db3d3;
+  --link-hover: #a4cee6;
 
   --danger-50: #2a1111;
   --danger-100: #3b1616;
@@ -160,14 +160,14 @@
   --warning-100: #3b290b;
   --info-50: #101c36;
   --info-100: #182747;
-  --success-50: #08261b;
+  --success-50: #081b26;
 
   --danger-on-tint: #ffaaaa;
   --warning-on-tint: #ffd18a;
   --info-on-tint: #a9c4ff;
-  --success-on-tint: #83e6c0;
+  --success-on-tint: #83c2e6;
 
-  --ring: rgba(95, 210, 155, 0.35);
+  --ring: rgba(95, 168, 210, 0.35);
 
   --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.3);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.38);
@@ -360,8 +360,8 @@ p {
    5. Emergency bar — slim civic utility strip
    -------------------------------------------------------------------------- */
 .emergency-bar {
-  background: #063a29;
-  color: #f1fbf6;
+  background: #06273a;
+  color: #f1f5fb;
   font-size: 0.78rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -382,7 +382,7 @@ p {
 }
 
 .emergency-bar a:hover {
-  color: #b9f0d6;
+  color: #b9cdf0;
 }
 
 .emergency-bar .pulse-dot {
@@ -394,7 +394,7 @@ p {
 }
 
 .emergency-bar__links a {
-  color: rgba(241, 251, 246, 0.78);
+  color: rgba(241, 245, 251, 0.78);
   font-weight: 600;
   opacity: 1;
 }
@@ -414,11 +414,11 @@ p {
 }
 
 .site-header.is-stuck {
-  box-shadow: 0 1px 0 rgba(16, 32, 24, 0.04), 0 10px 30px -24px rgba(16, 32, 24, 0.45);
+  box-shadow: 0 1px 0 rgba(16, 26, 32, 0.04), 0 10px 30px -24px rgba(16, 26, 32, 0.45);
 }
 
 [data-theme="dark"] .site-header {
-  background: rgba(10, 18, 14, 0.96);
+  background: rgba(10, 15, 18, 0.96);
 }
 
 .brand__logo {
@@ -660,17 +660,17 @@ p {
    7. Alert ticker
    -------------------------------------------------------------------------- */
 .ticker {
-  background: #0a2a1e;
+  background: #0a1e2a;
 }
 
 .ticker__label {
-  background: #005c39;
+  background: #005c9e;
   font-size: 0.7rem;
   letter-spacing: 0.1em;
 }
 
 [data-theme="dark"] .ticker__label {
-  background: #005c39;
+  background: #005c9e;
   color: #ffffff;
 }
 
@@ -692,16 +692,16 @@ p {
    -------------------------------------------------------------------------- */
 .hero,
 .home .hero {
-  color: #f3fbf6;
-  background-color: #063a29;
+  color: #f3f6fb;
+  background-color: #06273a;
   background-blend-mode: multiply;
 }
 
 .hero::before {
   opacity: 1;
   background:
-    linear-gradient(100deg, rgba(3, 24, 16, 0.94) 0%, rgba(3, 24, 16, 0.82) 46%, rgba(3, 24, 16, 0.5) 100%),
-    linear-gradient(to top, rgba(3, 24, 16, 0.55) 0%, rgba(3, 24, 16, 0) 45%);
+    linear-gradient(100deg, rgba(3, 16, 24, 0.94) 0%, rgba(3, 16, 24, 0.82) 46%, rgba(3, 16, 24, 0.5) 100%),
+    linear-gradient(to top, rgba(3, 16, 24, 0.55) 0%, rgba(3, 16, 24, 0) 45%);
   background-size: auto;
   mask-image: none;
 }
@@ -729,7 +729,7 @@ p {
 }
 
 .hero h1 .text-gradient {
-  background: linear-gradient(100deg, #d7f8e7 0%, #79d8ab 55%, #b9f0d3 100%);
+  background: linear-gradient(100deg, #d7e3f8 0%, #79b5d8 55%, #b9cdf0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -744,7 +744,7 @@ p {
   border: 0;
   border-radius: 0;
   background: none;
-  color: #a7e8c7;
+  color: #a7d0e8;
   font-size: 0.72rem;
   letter-spacing: 0.17em;
 }
@@ -760,7 +760,7 @@ p {
 .hero__lede {
   max-width: 48ch;
   margin-bottom: 1.9rem;
-  color: rgba(240, 250, 244, 0.82);
+  color: rgba(240, 244, 250, 0.82);
   font-size: var(--step-1);
   line-height: 1.65;
 }
@@ -784,16 +784,16 @@ p {
   gap: 0.65rem 1.6rem;
   padding-top: 1.1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(235, 249, 241, 0.78);
+  color: rgba(235, 240, 249, 0.78);
 }
 
 .home .hero__trust {
-  color: rgba(235, 249, 241, 0.78);
+  color: rgba(235, 240, 249, 0.78);
 }
 
 .home .hero__trust svg {
   background: rgba(255, 255, 255, 0.1);
-  color: #b2efd0;
+  color: #b2d9ef;
 }
 
 /* Alert spotlight — a crisp white notice pinned over the photograph */
@@ -805,7 +805,7 @@ p {
   border-radius: var(--radius-md);
   background: #ffffff;
   backdrop-filter: none;
-  box-shadow: 0 30px 60px -36px rgba(2, 20, 13, 0.75);
+  box-shadow: 0 30px 60px -36px rgba(2, 13, 20, 0.75);
 }
 
 .home .alert-spotlight::before,
@@ -815,27 +815,27 @@ p {
 
 .home .alert-spotlight h2,
 .alert-spotlight h2 {
-  color: #102019;
+  color: #101a20;
   font-size: var(--step-2);
   letter-spacing: -0.025em;
 }
 
 .home .alert-spotlight p,
 .alert-spotlight p {
-  color: #4a5c52;
+  color: #4a515c;
 }
 
 .home .alert-spotlight__meta {
-  border-block-color: #e3e9e4;
+  border-block-color: #e3e5e9;
 }
 
 .home .alert-spotlight__meta dt {
-  color: #56675c;
+  color: #565c67;
   font-size: 0.68rem;
 }
 
 .home .alert-spotlight__meta dd {
-  color: #102019;
+  color: #101a20;
 }
 
 .home .alert-spotlight .live-pill {
@@ -849,17 +849,17 @@ p {
 }
 
 .home .hero-sim-note {
-  color: #5d6e64;
+  color: #5d636e;
 }
 
 /* This note sits on the white alert card, so pin the link to a dark green
    rather than the theme link colour (which is pale in dark mode). */
 .home .hero-sim-note a {
-  color: #005c39;
+  color: #005c9e;
 }
 
 .home .hero-sim-note a:hover {
-  color: #00402a;
+  color: #002940;
 }
 
 .hero__shield {
@@ -969,7 +969,7 @@ p {
 }
 
 .home .impact {
-  background: #063a29;
+  background: #06273a;
   padding-block: clamp(3rem, 6vw, 5rem);
 }
 
@@ -978,11 +978,11 @@ p {
 }
 
 .home .impact .eyebrow {
-  color: #9fe3bd;
+  color: #9fcae3;
 }
 
 .home .impact .eyebrow::before {
-  background: #9fe3bd;
+  background: #9fcae3;
 }
 
 .home .impact-stat {
@@ -996,11 +996,11 @@ p {
 }
 
 .home .impact .stat__value small {
-  color: #b9e9d1;
+  color: #b9cbe9;
 }
 
 .home .impact .stat__label {
-  color: rgba(230, 247, 238, 0.78);
+  color: rgba(230, 236, 247, 0.78);
 }
 
 .home .section--alt {
@@ -1127,7 +1127,7 @@ p {
    themes so they do not pick up the pale dark-mode link colour. */
 .leaflet-bar a,
 .leaflet-bar a:hover {
-  color: #14221b;
+  color: #141d22;
 }
 
 /* --------------------------------------------------------------------------
@@ -1172,7 +1172,7 @@ p {
 .callout,
 .home .callout {
   border-radius: var(--radius-md);
-  background: #063a29;
+  background: #06273a;
 }
 
 .callout::after {
@@ -1189,11 +1189,11 @@ p {
   /* Use background-color, not the shorthand: `background:` would reset the
      select's background-repeat/size/position and tile the chevron icon. */
   background-color: #ffffff;
-  color: #14221b;
+  color: #141d22;
 }
 
 .callout .input::placeholder {
-  color: #718177;
+  color: #717781;
 }
 
 .callout .select {
@@ -1205,7 +1205,7 @@ p {
 }
 
 .callout .field__hint {
-  color: rgba(230, 247, 238, 0.68);
+  color: rgba(230, 236, 247, 0.68);
 }
 
 /* Required-field asterisk sits on the deep green callout, so use a light
@@ -1219,9 +1219,9 @@ p {
    -------------------------------------------------------------------------- */
 .site-footer,
 .home .site-footer {
-  background: #07251b;
+  background: #071a25;
   border-top: 3px solid var(--brand-500);
-  color: #c5d9ce;
+  color: #c5ccd9;
 }
 
 .footer-grid {
@@ -1233,11 +1233,11 @@ p {
 }
 
 .footer-brand .brand__sub {
-  color: #8db7a2;
+  color: #8d9cb7;
 }
 
 .footer-brand p {
-  color: #a2bfae;
+  color: #a2adbf;
 }
 
 .footer-hotline {
@@ -1253,16 +1253,16 @@ p {
 }
 
 .footer-col a {
-  color: #c5d9ce;
+  color: #c5ccd9;
 }
 
 .footer-contact svg {
-  color: #79b295;
+  color: #799db2;
 }
 
 .footer-bottom {
   border-top-color: rgba(255, 255, 255, 0.12);
-  color: #93b3a2;
+  color: #939fb3;
 }
 
 .social-links a {
@@ -1291,7 +1291,7 @@ p {
 
 .news-fallback {
   background:
-    radial-gradient(240px 160px at 20% 0%, rgba(0, 135, 81, 0.28), transparent 70%),
+    radial-gradient(240px 160px at 20% 0%, rgba(0, 86, 135, 0.28), transparent 70%),
     linear-gradient(135deg, var(--brand-800), var(--brand-600));
 }
 
@@ -1461,7 +1461,7 @@ p {
 }
 
 .home .impact .section-head::before {
-  background: #7fe0b3;
+  background: #7fbce0;
 }
 
 .section-lede {
@@ -1482,7 +1482,7 @@ p {
   border-radius: 0;
   filter: none;
   background:
-    radial-gradient(120% 90% at 94% -10%, rgba(104, 231, 176, 0.16), transparent 58%),
+    radial-gradient(120% 90% at 94% -10%, rgba(104, 184, 231, 0.16), transparent 58%),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 25%);
   pointer-events: none;
 }
@@ -1495,7 +1495,7 @@ p {
 }
 
 .hero__lede {
-  color: rgba(240, 250, 244, 0.88);
+  color: rgba(240, 244, 250, 0.88);
 }
 
 .hero__actions {
@@ -1522,8 +1522,8 @@ p {
 .home .alert-spotlight,
 .alert-spotlight {
   box-shadow:
-    0 36px 70px -44px rgba(2, 20, 13, 0.85),
-    0 0 0 1px rgba(2, 20, 13, 0.03);
+    0 36px 70px -44px rgba(2, 13, 20, 0.85),
+    0 0 0 1px rgba(2, 13, 20, 0.03);
 }
 
 /* 16.4 Header — firmer brand lockup and menu edges */
@@ -1532,7 +1532,7 @@ p {
 }
 
 .brand__logo {
-  box-shadow: 0 1px 2px rgba(16, 32, 24, 0.14), 0 0 0 1px rgba(16, 32, 24, 0.06);
+  box-shadow: 0 1px 2px rgba(16, 26, 32, 0.14), 0 0 0 1px rgba(16, 26, 32, 0.06);
 }
 
 [data-theme="dark"] .brand__logo {
@@ -1574,8 +1574,8 @@ p {
   transform: translateY(-3px);
   border-color: var(--brand-300);
   box-shadow:
-    0 18px 38px -28px rgba(16, 32, 24, 0.5),
-    0 2px 4px rgba(16, 32, 24, 0.04);
+    0 18px 38px -28px rgba(16, 26, 32, 0.5),
+    0 2px 4px rgba(16, 26, 32, 0.04);
 }
 
 [data-theme="dark"] .card:hover {
@@ -1583,7 +1583,7 @@ p {
 }
 
 .action-card__icon {
-  box-shadow: inset 0 0 0 1px rgba(16, 32, 24, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(16, 26, 32, 0.06);
   transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease);
 }
 
@@ -1594,8 +1594,8 @@ p {
 .action-card:hover .action-card__icon {
   transform: translateY(-2px);
   box-shadow:
-    inset 0 0 0 1px rgba(16, 32, 24, 0.1),
-    0 8px 16px -12px rgba(16, 32, 24, 0.5);
+    inset 0 0 0 1px rgba(16, 26, 32, 0.1),
+    0 8px 16px -12px rgba(16, 26, 32, 0.5);
 }
 
 .guide-card__art {
@@ -1607,7 +1607,7 @@ p {
   position: absolute;
   inset: auto 0 0 0;
   height: 56%;
-  background: linear-gradient(to top, rgba(3, 24, 16, 0.55), transparent);
+  background: linear-gradient(to top, rgba(3, 16, 24, 0.55), transparent);
   pointer-events: none;
 }
 
@@ -1628,7 +1628,7 @@ p {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(4, 40, 27, 0) 52%, rgba(4, 40, 27, 0.34));
+  background: linear-gradient(180deg, rgba(4, 27, 40, 0) 52%, rgba(4, 27, 40, 0.34));
   transition: opacity 0.3s var(--ease);
   pointer-events: none;
 }
@@ -1638,7 +1638,7 @@ p {
 }
 
 .resource__icon {
-  box-shadow: inset 0 0 0 1px rgba(16, 32, 24, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(16, 26, 32, 0.05);
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
     transform 0.2s var(--ease);
 }
@@ -1661,9 +1661,9 @@ p {
 /* 16.6 Impact band — layered depth and a measured metric grid */
 .home .impact {
   background:
-    radial-gradient(900px 420px at 10% -20%, rgba(0, 135, 81, 0.5), transparent 60%),
-    radial-gradient(700px 360px at 92% 120%, rgba(0, 107, 64, 0.5), transparent 62%),
-    #052f21;
+    radial-gradient(900px 420px at 10% -20%, rgba(0, 86, 135, 0.5), transparent 60%),
+    radial-gradient(700px 360px at 92% 120%, rgba(0, 68, 107, 0.5), transparent 62%),
+    #05202f;
   border-block: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -1692,9 +1692,9 @@ p {
 .callout,
 .home .callout {
   background:
-    radial-gradient(620px 260px at 92% -30%, rgba(60, 200, 140, 0.34), transparent 62%),
-    linear-gradient(135deg, #06462f 0%, #03291d 100%);
-  box-shadow: 0 36px 70px -50px rgba(3, 24, 16, 0.9);
+    radial-gradient(620px 260px at 92% -30%, rgba(60, 149, 200, 0.34), transparent 62%),
+    linear-gradient(135deg, #062f46 0%, #031b29 100%);
+  box-shadow: 0 36px 70px -50px rgba(3, 16, 24, 0.9);
 }
 
 .callout::after {
@@ -1715,8 +1715,8 @@ p {
 .site-footer,
 .home .site-footer {
   background:
-    radial-gradient(900px 320px at 12% 0%, rgba(0, 135, 81, 0.16), transparent 62%),
-    #061a12;
+    radial-gradient(900px 320px at 12% 0%, rgba(0, 86, 135, 0.16), transparent 62%),
+    #06131a;
 }
 
 .footer-grid {
@@ -1724,7 +1724,7 @@ p {
 }
 
 .footer-col h3 {
-  color: #8fd6b4;
+  color: #8fbcd6;
   letter-spacing: 0.16em;
 }
 
@@ -1734,7 +1734,7 @@ p {
   width: 28px;
   height: 2px;
   margin-top: 0.55rem;
-  background: rgba(143, 214, 180, 0.45);
+  background: rgba(143, 188, 214, 0.45);
 }
 
 .site-footer .brand__logo {
@@ -1742,7 +1742,7 @@ p {
 }
 
 .footer-bottom {
-  color: #9dbfaf;
+  color: #9da9bf;
 }
 
 /* 16.8 Forms, toolbars and long-form reading */
@@ -1783,7 +1783,7 @@ p {
 }
 
 .article-figure {
-  box-shadow: 0 18px 40px -34px rgba(16, 32, 24, 0.5);
+  box-shadow: 0 18px 40px -34px rgba(16, 26, 32, 0.5);
 }
 
 /* 16.9 Motion and print quality */

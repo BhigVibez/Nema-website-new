@@ -459,7 +459,7 @@
     position: fixed;
     inset: 0;
     z-index: 110;
-    background: rgba(4, 20, 14, 0.5);
+    background: rgba(4, 14, 20, 0.5);
     backdrop-filter: blur(2px);
     opacity: 0;
     visibility: hidden;
@@ -793,12 +793,12 @@
 [data-theme="dark"] .archive-current {
   border-color: var(--brand-700);
   background: var(--brand-900);
-  color: #eafff5;
+  color: #eaf2ff;
 }
 
 [data-theme="dark"] .archive-current h3,
 [data-theme="dark"] .archive-current p {
-  color: #eafff5;
+  color: #eaf2ff;
 }
 
 /* --------------------------------------------------------------------------
@@ -1011,7 +1011,7 @@
   gap: 1.25rem;
   padding: clamp(1.2rem, 3vw, 1.8rem);
   background:
-    radial-gradient(600px 220px at 100% 0%, rgba(42, 163, 116, 0.16), transparent 65%),
+    radial-gradient(600px 220px at 100% 0%, rgba(42, 119, 163, 0.16), transparent 65%),
     var(--surface);
 }
 
@@ -1181,7 +1181,7 @@
 }
 
 .map-filter__dot--zonal {
-  background: #008751;
+  background: #009030; /* NEMA logo green */
 }
 
 .map-filter__dot--operations {
@@ -1217,8 +1217,8 @@
   display: block;
   width: 24px;
   height: 30px;
-  color: var(--pin-color, #008751);
-  filter: drop-shadow(0 3px 5px rgba(4, 24, 16, 0.32));
+  color: var(--pin-color, #2ea8f0);
+  filter: drop-shadow(0 3px 5px rgba(4, 17, 24, 0.32));
   transition: transform 0.18s var(--ease);
 }
 
@@ -1296,7 +1296,7 @@
 
 .map-frame__canvas {
   background:
-    radial-gradient(120% 120% at 20% 10%, rgba(0, 135, 81, 0.12), transparent 55%),
+    radial-gradient(120% 120% at 20% 10%, rgba(0, 86, 135, 0.12), transparent 55%),
     var(--surface-2);
 }
 
@@ -1371,7 +1371,7 @@
 }
 
 .map-legend__dot--zonal {
-  background: #008751;
+  background: #2ea8f0;
 }
 
 .map-legend__dot--operations {
@@ -1432,7 +1432,7 @@
 
 .nema-info__title {
   margin: 0 0 0.35rem;
-  color: #0b3d2c;
+  color: #0b2b3d;
   font-size: 0.98rem;
   line-height: 1.25;
 }
@@ -1451,7 +1451,7 @@
 }
 
 .nema-info__links a {
-  color: #00734d;
+  color: #004973;
 }
 
 @media (max-width: 860px) {

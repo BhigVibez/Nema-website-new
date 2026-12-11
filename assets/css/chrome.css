@@ -7,14 +7,14 @@
 :root {
   --bg: #ffffff;
   --surface: #fafbfa;
-  --border: #e4e8e2;
-  --border-2: #ccd4cc;
-  --text: #11150f;
-  --muted: #565f58;
-  --faint: #8a938b;
-  --green: #00794e;
-  --green-deep: #005c3a;
-  --green-dim: rgba(0, 121, 78, 0.08);
+  --border: #e2e4e8;
+  --border-2: #cccfd4;
+  --text: #0f1315;
+  --muted: #56595f;
+  --faint: #8a8d93;
+  --green: #008ee2;
+  --green-deep: #005c9e;
+  --green-dim: rgba(0, 142, 226, 0.08);
   --red: #d92c22;
   --red-dim: rgba(217, 44, 34, 0.07);
   --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -44,7 +44,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
   --nav-inset: clamp(10px, 1.1vw, 18px);
   --pill-bg: rgba(255, 255, 255, 0.62);
   --pill-bg-solid: rgba(255, 255, 255, 0.84);
-  --pill-line: rgba(20, 26, 20, 0.12);
+  --pill-line: rgba(20, 22, 26, 0.12);
   --pill-ink: #101214;
   --pill-muted: #3d4247;
   --pill-faint: #6a6f75;
@@ -82,8 +82,8 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.65),
     inset 0 -1px 0 rgba(0, 0, 0, 0.04),
-    0 10px 28px rgba(17, 24, 15, 0.14),
-    0 2px 8px rgba(17, 24, 15, 0.08);
+    0 10px 28px rgba(15, 21, 24, 0.14),
+    0 2px 8px rgba(15, 21, 24, 0.08);
   transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 /* scrolled — the glass condenses */
@@ -97,8 +97,8 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.70),
     inset 0 -1px 0 rgba(0, 0, 0, 0.05),
-    0 14px 34px rgba(17, 24, 15, 0.18),
-    0 3px 10px rgba(17, 24, 15, 0.10);
+    0 14px 34px rgba(15, 21, 24, 0.18),
+    0 3px 10px rgba(15, 21, 24, 0.10);
 }
 .nav :focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
 
@@ -107,7 +107,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
 .nav .brand img {
   width: clamp(36px, 3vw, 42px); height: clamp(36px, 3vw, 42px);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(17, 24, 15, 0.10), 0 3px 10px rgba(17, 24, 15, 0.14);
+  box-shadow: 0 0 0 1px rgba(15, 21, 24, 0.10), 0 3px 10px rgba(15, 21, 24, 0.14);
 }
 .nav .brand__name {
   font-family: "Montserrat", "Inter", system-ui, sans-serif;
@@ -132,7 +132,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
   transition: color 0.2s;
 }
 .nav__links > a:hover { color: #0d0f11; }
-.nav__links > a[aria-current="page"] { color: #0b0d0e; font-weight: 600; }
+.nav__links > a[aria-current="page"] { color: #0b0c0e; font-weight: 600; }
 
 /* More dropdown — light glass panel */
 .nav__more { position: relative; display: inline-flex; }
@@ -150,7 +150,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
   position: absolute; top: calc(100% + 0.75rem); right: 0;
   min-width: 302px; padding: 0.5rem;
   background: rgba(255, 255, 255, 0.97);
-  border: 1px solid rgba(17, 24, 15, 0.08);
+  border: 1px solid rgba(15, 21, 24, 0.08);
   border-radius: 16px;
   display: grid; gap: 2px;
   opacity: 0; visibility: hidden;
@@ -160,8 +160,8 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
   z-index: 120;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.80),
-    0 24px 60px rgba(17, 24, 15, 0.20),
-    0 0 0 1px rgba(17, 24, 15, 0.05);
+    0 24px 60px rgba(15, 21, 24, 0.20),
+    0 0 0 1px rgba(15, 21, 24, 0.05);
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   overflow: hidden;
@@ -344,7 +344,7 @@ body.cinema footer .brand img {
   width: 40px; height: 40px; border-radius: 50%;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 0 18px rgba(0, 194, 110, 0.28),
+    0 0 18px rgba(0, 163, 247, 0.28),
     0 4px 12px rgba(0, 0, 0, 0.55);
 }
 body.cinema footer .brand__name {
@@ -362,7 +362,7 @@ body.cinema .nav__morebtn { color: var(--pill-muted); }
 body.cinema .nav__links > a:hover,
 body.cinema .nav__morebtn:hover,
 body.cinema .nav__more.is-open .nav__morebtn { color: #0d0f11; }
-body.cinema .nav__links > a[aria-current="page"] { color: #0b0d0e; }
+body.cinema .nav__links > a[aria-current="page"] { color: #0b0c0e; }
 body.cinema .nav__menu a { color: #14161a !important; box-shadow: none !important; }
 body.cinema .nav__menu a:hover { background: rgba(0, 133, 206, 0.10); }
 body.cinema .nav__drawer a { color: #14161a; }
@@ -385,10 +385,10 @@ body.cinema .nav .brand__sub { color: #26292d; }
 /* page title band becomes a dark glass panel with a specular top edge */
 body.cinema .page-hero {
   background:
-    linear-gradient(180deg, rgba(30, 34, 30, 0.66) 0%, rgba(14, 17, 14, 0.55) 46%, rgba(7, 9, 7, 0.72) 100%),
-    radial-gradient(110% 90% at 12% -40%, rgba(0, 135, 81, 0.16) 0%, rgba(0, 135, 81, 0) 55%),
-    var(--cin-bg-2, #0c0f0c);
-  border-bottom: 1px solid rgba(0, 194, 110, 0.18);
+    linear-gradient(180deg, rgba(30, 31, 34, 0.66) 0%, rgba(14, 15, 17, 0.55) 46%, rgba(7, 8, 9, 0.72) 100%),
+    radial-gradient(110% 90% at 12% -40%, rgba(0, 86, 135, 0.16) 0%, rgba(0, 86, 135, 0) 55%),
+    var(--cin-bg-2, #0c0d0f);
+  border-bottom: 1px solid rgba(0, 163, 247, 0.18);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
     inset 0 -1px 0 rgba(0, 0, 0, 0.5),
@@ -396,19 +396,19 @@ body.cinema .page-hero {
 }
 /* primary button — glossy green capsule */
 body.cinema .btn--primary {
-  background: linear-gradient(180deg, #009a5e 0%, #00794e 48%, #005c3a 100%);
+  background: linear-gradient(180deg, #00629a 0%, #008ee2 48%, #005c9e 100%);
   border: 1px solid rgba(255, 255, 255, 0.18);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 4px 18px rgba(0, 121, 78, 0.32);
+    0 4px 18px rgba(0, 142, 226, 0.32);
 }
 body.cinema .btn--primary:hover {
-  background: linear-gradient(180deg, #00ad69 0%, #008a59 48%, #006845 100%);
+  background: linear-gradient(180deg, #006ead 0%, #00578a 48%, #004268 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
     inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-    0 6px 26px rgba(0, 121, 78, 0.45);
+    0 6px 26px rgba(0, 142, 226, 0.45);
 }
 /* danger button — glossy red capsule (Call 112 family) */
 body.cinema .btn--danger {
@@ -435,7 +435,7 @@ body.cinema .card:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.10),
     0 14px 34px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(0, 194, 110, 0.22);
+    0 0 0 1px rgba(0, 163, 247, 0.22);
 }
 /* current section marker inside the More menu (interior pages) */
 .nav__menu a[aria-current="page"] span { color: var(--blue-ink); }

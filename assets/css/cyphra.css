@@ -63,7 +63,9 @@ body.cyphra .brand__name {
 }
 
 /* ---- 3. Section tags — Cyphra "section-tag" language --------------------
-   Mono micro-label with a short accent bar. Green stays the accent. */
+   Mono micro-label with a short accent bar. Two-tone system from the NEMA
+   logo palette: azure #008ee2 for primary section tags (kicker), logo
+   green #009030 for secondary micro-labels (eyebrow2). */
 body.cyphra .kicker,
 body.cyphra .eyebrow2 {
   font-family: var(--mono);
@@ -76,6 +78,9 @@ body.cyphra .eyebrow2 {
   align-items: center;
   gap: 0.65rem;
 }
+body.cyphra .eyebrow2 {
+  color: #009030; /* NEMA logo green — secondary accent */
+}
 body.cyphra .kicker::before,
 body.cyphra .eyebrow2::before {
   content: "";
@@ -84,6 +89,7 @@ body.cyphra .eyebrow2::before {
   background: var(--green);
   flex: 0 0 auto;
 }
+body.cyphra .eyebrow2::before { background: #009030; }
 /* eyebrow2 loses its hairline underline — the bar replaces it */
 body.cyphra .eyebrow2 {
   border-bottom: 0;
@@ -121,20 +127,20 @@ body.cyphra .btn-solid:hover {
   color: #ffffff;
   padding-left: 2.05rem;
   padding-right: 2.05rem;
-  box-shadow: 0 0 30px rgba(0, 121, 78, 0.35);
+  box-shadow: 0 0 30px rgba(0, 142, 226, 0.35);
 }
 body.cyphra .btn-solid:active { transform: scale(0.97); }
 /* inside the dark hero the pill stays light, as in the original theme */
 body.cyphra .hero .btn-solid {
   background: #f2f5f1;
   border-color: #f2f5f1;
-  color: #0a0b0a;
+  color: #0a0a0b;
 }
 body.cyphra .hero .btn-solid:hover {
   background: #ffffff;
   border-color: #ffffff;
-  color: #0a0b0a;
-  box-shadow: 0 0 30px rgba(0, 121, 78, 0.45);
+  color: #0a0a0b;
+  box-shadow: 0 0 30px rgba(0, 142, 226, 0.45);
 }
 body.cyphra .ghost {
   font-family: var(--font);
@@ -143,7 +149,7 @@ body.cyphra .ghost {
   letter-spacing: 0.01em;
   text-transform: none;
   color: var(--text);
-  border: 1.5px solid rgba(17, 21, 15, 0.24);
+  border: 1.5px solid rgba(15, 19, 21, 0.24);
   border-radius: 999px;
   padding: 0.78rem 1.5rem;
   transition: padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -155,9 +161,9 @@ body.cyphra .ghost {
 }
 /* Cyphra's grow-pill-outline hover, in NEMA green */
 body.cyphra .ghost:hover {
-  border-color: rgba(0, 121, 78, 0.55);
-  background-color: rgba(0, 121, 78, 0.08);
-  box-shadow: 0 0 20px rgba(0, 121, 78, 0.15);
+  border-color: rgba(0, 142, 226, 0.55);
+  background-color: rgba(0, 142, 226, 0.08);
+  box-shadow: 0 0 20px rgba(0, 142, 226, 0.15);
   padding-left: 1.9rem;
   padding-right: 1.9rem;
 }
@@ -193,11 +199,11 @@ body.cyphra .btn:hover {
 }
 body.cyphra .btn:active { transform: scale(0.97); }
 /* filled pill gets the 30px accent halo; outline pills the 20px one */
-body.cyphra .btn--primary:hover { box-shadow: 0 0 30px rgba(0, 121, 78, 0.35); }
+body.cyphra .btn--primary:hover { box-shadow: 0 0 30px rgba(0, 142, 226, 0.35); }
 body.cyphra .btn--ghost:hover,
 body.cyphra .btn--secondary:hover {
-  border-color: rgba(0, 121, 78, 0.55);
-  box-shadow: 0 0 20px rgba(0, 121, 78, 0.15);
+  border-color: rgba(0, 142, 226, 0.55);
+  box-shadow: 0 0 20px rgba(0, 142, 226, 0.15);
 }
 body.cyphra .btn--danger:hover {
   border-color: rgba(200, 16, 46, 0.55);
@@ -240,10 +246,10 @@ body.cyphra .mini-card:hover {
   /* --lift feeds the reveal-in rest state (section 11) so the entrance and
      the hover lift compose on cards that are also reveal targets */
   --lift: -2px;
-  border-color: rgba(0, 121, 78, 0.35);
+  border-color: rgba(0, 142, 226, 0.35);
   transform: translateY(-2px);
-  box-shadow: 0 0 40px rgba(0, 121, 78, 0.08),
-              0 12px 32px rgba(17, 24, 15, 0.12);
+  box-shadow: 0 0 40px rgba(0, 142, 226, 0.08),
+              0 12px 32px rgba(15, 21, 24, 0.12);
 }
 body.cyphra .about__pillars li,
 body.cyphra .about__dg,

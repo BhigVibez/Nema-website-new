@@ -21,16 +21,16 @@
   color-scheme: light;
 
   /* Brand — Nigerian green */
-  --brand-50: #e9f6ef;
-  --brand-100: #cdecdb;
-  --brand-200: #9ed9bd;
-  --brand-300: #63c098;
-  --brand-400: #2aa374;
-  --brand-500: #008751;
-  --brand-600: #00734d;
-  --brand-700: #005c3e;
-  --brand-800: #04452f;
-  --brand-900: #042f21;
+  --brand-50: #e9eef6;
+  --brand-100: #cdd8ec;
+  --brand-200: #9ec3d9;
+  --brand-300: #639ec0;
+  --brand-400: #2a77a3;
+  --brand-500: #2ea8f0;
+  --brand-600: #004973;
+  --brand-700: #003a5c;
+  --brand-800: #042d45;
+  --brand-900: #041f2f;
 
   /* Severity */
   --danger-50: #fdecec;
@@ -49,9 +49,9 @@
   --info-500: #1d4ed8;
   --info-600: #1a44b8;
 
-  --success-50: #e8f7f0;
-  --success-500: #047857;
-  --success-600: #036147;
+  --success-50: #e8eef7;
+  --success-500: #044d78;
+  --success-600: #033f61;
 
   /* Text placed on the tinted (severity) surfaces above.
      Kept separate from the -500/-600 fills so dark mode can flip the text
@@ -59,7 +59,7 @@
   --danger-on-tint: #a81818;
   --warning-on-tint: #7a4304;
   --info-on-tint: #1a44b8;
-  --success-on-tint: #036147;
+  --success-on-tint: #033f61;
 
   /* Neutrals */
   --ink-900: #0b1622;
@@ -76,20 +76,20 @@
   --bg: #f6f8f7;
   --surface: #ffffff;
   --surface-2: #fbfcfc;
-  --border: #e1e8e4;
-  --border-strong: #c9d6ce;
+  --border: #e1e4e8;
+  --border-strong: #c9ced6;
 
   --text: #12202e;
   --text-muted: #526477;
   --text-inverse: #ffffff;
 
-  --brand-solid: #00734d;
-  --brand-solid-hover: #005c3e;
+  --brand-solid: #004973;
+  --brand-solid-hover: #003a5c;
   --on-brand: #ffffff;
-  --link: #006b48;
-  --link-hover: #004f35;
+  --link: #00446b;
+  --link-hover: #00324f;
 
-  --ring: rgba(0, 135, 90, 0.38);
+  --ring: rgba(0, 86, 135, 0.38);
 
   --shadow-xs: 0 1px 2px rgba(11, 22, 34, 0.06);
   --shadow-sm: 0 2px 6px rgba(11, 22, 34, 0.06), 0 1px 2px rgba(11, 22, 34, 0.04);
@@ -130,18 +130,18 @@
 
   --text: #e9f0f7;
   --text-muted: #9dafc2;
-  --text-inverse: #06110c;
+  --text-inverse: #060d11;
 
-  --brand-solid: #0a7d54;
-  --brand-solid-hover: #0f9466;
+  --brand-solid: #0a537d;
+  --brand-solid-hover: #0f6394;
   --on-brand: #ffffff;
-  --link: #63d6a6;
-  --link-hover: #8ae6c0;
+  --link: #63acd6;
+  --link-hover: #8ac4e6;
 
-  --brand-50: #06251a;
-  --brand-100: #073022;
-  --brand-800: #9ed9bd;
-  --brand-900: #cdecdb;
+  --brand-50: #061a25;
+  --brand-100: #072130;
+  --brand-800: #9ec3d9;
+  --brand-900: #cdd8ec;
 
   --danger-50: #2a1010;
   --danger-100: #3a1414;
@@ -149,12 +149,12 @@
   --warning-100: #3a290a;
   --info-50: #0f1a33;
   --info-100: #16244a;
-  --success-50: #06251c;
+  --success-50: #061a25;
 
   --danger-on-tint: #ff9e9e;
   --warning-on-tint: #ffcf7a;
   --info-on-tint: #a8c2ff;
-  --success-on-tint: #7fe3bd;
+  --success-on-tint: #7fbee3;
 
   --ink-50: #0c1624;
   --ink-100: #111e2f;
@@ -164,7 +164,7 @@
   --ink-500: #8298ad;
   --ink-600: #a4b6c7;
 
-  --ring: rgba(99, 214, 166, 0.42);
+  --ring: rgba(99, 172, 214, 0.42);
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -484,12 +484,12 @@ svg:has(> use) {
   --btn-bg: var(--brand-solid);
   --btn-fg: var(--on-brand);
   --btn-border: transparent;
-  box-shadow: 0 8px 18px -8px rgba(0, 115, 77, 0.65);
+  box-shadow: 0 8px 18px -8px rgba(0, 73, 115, 0.65);
 }
 
 .btn--primary:hover {
   --btn-bg: var(--brand-solid-hover);
-  box-shadow: 0 12px 24px -10px rgba(0, 115, 77, 0.7);
+  box-shadow: 0 12px 24px -10px rgba(0, 73, 115, 0.7);
 }
 
 .btn--danger {
@@ -541,13 +541,13 @@ svg:has(> use) {
 
 .btn--white {
   --btn-bg: #ffffff;
-  --btn-fg: #005c3e;
+  --btn-fg: #003a5c;
   --btn-border: transparent;
 }
 
 .btn--white:hover {
-  --btn-bg: #eafaf3;
-  --btn-fg: #04452f;
+  --btn-bg: #eaf0fa;
+  --btn-fg: #042d45;
 }
 
 .btn--lg {
@@ -894,11 +894,11 @@ svg:has(> use) {
 .hero {
   position: relative;
   overflow: hidden;
-  color: #f2fbf7;
+  color: #f2f5fb;
   background:
-    radial-gradient(1200px 500px at 85% -10%, rgba(42, 163, 116, 0.45), transparent 60%),
+    radial-gradient(1200px 500px at 85% -10%, rgba(42, 119, 163, 0.45), transparent 60%),
     radial-gradient(900px 420px at 0% 110%, rgba(29, 78, 216, 0.18), transparent 55%),
-    linear-gradient(160deg, #043b2a 0%, #032a1e 55%, #041f17 100%);
+    linear-gradient(160deg, #04273b 0%, #031c2a 55%, #04151f 100%);
   isolation: isolate;
 }
 
@@ -924,7 +924,7 @@ svg:has(> use) {
   height: 520px;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 214, 166, 0.22), transparent 65%);
+  background: radial-gradient(circle, rgba(99, 172, 214, 0.22), transparent 65%);
   filter: blur(10px);
 }
 
@@ -941,11 +941,11 @@ svg:has(> use) {
 }
 
 .hero .eyebrow {
-  color: #8fe3bd;
+  color: #8fc4e3;
 }
 
 .hero .eyebrow::before {
-  background: #8fe3bd;
+  background: #8fc4e3;
 }
 
 .hero h1 {
@@ -955,7 +955,7 @@ svg:has(> use) {
 }
 
 .hero h1 .text-gradient {
-  background: linear-gradient(100deg, #9ff0cd, #63d6a6 45%, #c8f7e3);
+  background: linear-gradient(100deg, #9fd2f0, #63acd6 45%, #c8d9f7);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -964,7 +964,7 @@ svg:has(> use) {
 .hero__lede {
   max-width: 46ch;
   margin-bottom: 1.75rem;
-  color: rgba(233, 245, 240, 0.82);
+  color: rgba(233, 237, 245, 0.82);
   font-size: var(--step-1);
 }
 
@@ -982,7 +982,7 @@ svg:has(> use) {
   margin: 0;
   padding: 0;
   list-style: none;
-  color: rgba(233, 245, 240, 0.7);
+  color: rgba(233, 237, 245, 0.7);
   font-size: var(--step--1);
   font-weight: 600;
 }
@@ -997,7 +997,7 @@ svg:has(> use) {
 .hero__trust svg {
   width: 1.05em;
   height: 1.05em;
-  color: #63d6a6;
+  color: #63acd6;
 }
 
 /* Live alert spotlight */
@@ -1017,7 +1017,7 @@ svg:has(> use) {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.35), transparent 45%, rgba(99, 214, 166, 0.35));
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.35), transparent 45%, rgba(99, 172, 214, 0.35));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -1051,7 +1051,7 @@ svg:has(> use) {
 }
 
 .alert-spotlight p {
-  color: rgba(233, 245, 240, 0.8);
+  color: rgba(233, 237, 245, 0.8);
   font-size: var(--step-0);
 }
 
@@ -1071,7 +1071,7 @@ svg:has(> use) {
 }
 
 .alert-spotlight__meta dt {
-  color: rgba(233, 245, 240, 0.6);
+  color: rgba(233, 237, 245, 0.6);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1201,7 +1201,7 @@ svg:has(> use) {
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--action-glow, rgba(0, 135, 90, 0.12)), transparent 70%);
+  background: radial-gradient(circle, var(--action-glow, rgba(0, 86, 135, 0.12)), transparent 70%);
   opacity: 0;
   transition: opacity 0.25s var(--ease);
 }
@@ -1470,7 +1470,7 @@ svg:has(> use) {
   right: 7px;
   padding: 0.18rem 0.5rem;
   border-radius: var(--radius-full);
-  background: rgba(4, 20, 14, 0.72);
+  background: rgba(4, 14, 20, 0.72);
   color: #fff;
   font-size: 0.62rem;
   font-weight: 700;
@@ -1533,7 +1533,7 @@ svg:has(> use) {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--cover-bg, linear-gradient(135deg, #0b6b4b, #04452f));
+  background: var(--cover-bg, linear-gradient(135deg, #0b486b, #042d45));
 }
 
 .cover::before {
@@ -1565,10 +1565,10 @@ svg:has(> use) {
 }
 
 .cover--flood { --cover-bg: linear-gradient(135deg, #0b5f8a, #073b57 60%, #052a3e); }
-.cover--relief { --cover-bg: linear-gradient(135deg, #0b6b4b, #04452f 60%, #032a1e); }
+.cover--relief { --cover-bg: linear-gradient(135deg, #0b486b, #042d45 60%, #031c2a); }
 .cover--policy { --cover-bg: linear-gradient(135deg, #4b3f8a, #2f2760 60%, #1d1840); }
 .cover--fire { --cover-bg: linear-gradient(135deg, #b8541b, #7f3310 60%, #521f08); }
-.cover--tech { --cover-bg: linear-gradient(135deg, #1d6f7a, #0e4a53 60%, #08323a); }
+.cover--tech { --cover-bg: linear-gradient(135deg, #1d587a, #0e3a53 60%, #08283a); }
 
 .news-card__body {
   display: flex;
@@ -1734,7 +1734,7 @@ svg:has(> use) {
   position: relative;
   padding-block: clamp(2.25rem, 5vw, 3.5rem);
   background:
-    radial-gradient(800px 320px at 90% -20%, rgba(42, 163, 116, 0.16), transparent 60%),
+    radial-gradient(800px 320px at 90% -20%, rgba(42, 119, 163, 0.16), transparent 60%),
     linear-gradient(180deg, var(--surface), var(--bg));
   border-bottom: 1px solid var(--border);
 }
@@ -2234,9 +2234,9 @@ svg:has(> use) {
   padding: clamp(1.75rem, 4vw, 3rem);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(600px 240px at 90% -30%, rgba(42, 163, 116, 0.35), transparent 60%),
-    linear-gradient(140deg, #04452f, #032a1e);
-  color: #eafaf3;
+    radial-gradient(600px 240px at 90% -30%, rgba(42, 119, 163, 0.35), transparent 60%),
+    linear-gradient(140deg, #042d45, #031c2a);
+  color: #eaf0fa;
 }
 
 .callout::after {
@@ -2266,7 +2266,7 @@ svg:has(> use) {
 
 .callout p {
   margin: 0;
-  color: rgba(234, 250, 243, 0.78);
+  color: rgba(234, 240, 250, 0.78);
 }
 
 .callout .form-grid {
@@ -2274,7 +2274,7 @@ svg:has(> use) {
 }
 
 .callout .field__label {
-  color: rgba(234, 250, 243, 0.85);
+  color: rgba(234, 240, 250, 0.85);
 }
 
 .callout .input,
@@ -2285,7 +2285,7 @@ svg:has(> use) {
 }
 
 .callout .input::placeholder {
-  color: rgba(234, 250, 243, 0.55);
+  color: rgba(234, 240, 250, 0.55);
 }
 
 .callout .select {
@@ -2300,11 +2300,11 @@ svg:has(> use) {
 /* Keep the opened dropdown readable on every platform. */
 .callout .select option {
   background: #fff;
-  color: #052b1b;
+  color: #051d2b;
 }
 
 .callout .field__hint {
-  color: rgba(234, 250, 243, 0.6);
+  color: rgba(234, 240, 250, 0.6);
 }
 
 /* --------------------------------------------------------------------------
@@ -2312,13 +2312,13 @@ svg:has(> use) {
    -------------------------------------------------------------------------- */
 .site-footer {
   margin-top: 0;
-  background: #061a12;
-  color: #c7d9d1;
+  background: #06131a;
+  color: #c7ced9;
   font-size: var(--step--1);
 }
 
 .site-footer a {
-  color: #c7d9d1;
+  color: #c7ced9;
   text-decoration: none;
 }
 
@@ -2339,13 +2339,13 @@ svg:has(> use) {
 }
 
 .footer-brand .brand__sub {
-  color: #8fb3a4;
+  color: #8f9cb3;
 }
 
 .footer-brand p {
   max-width: 34ch;
   margin: 1rem 0 1.25rem;
-  color: #9dbbb0;
+  color: #9da8bb;
 }
 
 .footer-hotline {
@@ -2404,7 +2404,7 @@ svg:has(> use) {
   height: 1.05em;
   margin-top: 0.2rem;
   flex: none;
-  color: #6f9c8a;
+  color: #6f8c9c;
 }
 
 .footer-bottom {
@@ -2415,7 +2415,7 @@ svg:has(> use) {
   gap: 1rem;
   padding-block: 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #87a89a;
+  color: #8793a8;
   font-size: 0.78rem;
 }
 
@@ -2450,7 +2450,7 @@ svg:has(> use) {
   height: 36px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.07);
-  color: #c7d9d1;
+  color: #c7ced9;
   transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
 }
 
@@ -2587,7 +2587,7 @@ svg:has(> use) {
     position: fixed;
     inset: 0;
     z-index: 110;
-    background: rgba(4, 20, 14, 0.5);
+    background: rgba(4, 14, 20, 0.5);
     backdrop-filter: blur(2px);
     opacity: 0;
     visibility: hidden;
@@ -2773,7 +2773,7 @@ svg:has(> use) {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(240px 160px at 20% 0%, rgba(0, 135, 90, 0.22), transparent 70%),
+    radial-gradient(240px 160px at 20% 0%, rgba(0, 86, 135, 0.22), transparent 70%),
     linear-gradient(135deg, var(--brand-800), var(--brand-600));
   color: rgba(255, 255, 255, 0.9);
   font-size: var(--step-2);
@@ -3428,7 +3428,7 @@ svg:has(> use) {
   position: absolute;
   inset: auto 0 0;
   padding: 1.6rem 0.7rem 0.6rem;
-  background: linear-gradient(transparent, rgba(4, 24, 16, 0.86));
+  background: linear-gradient(transparent, rgba(4, 17, 24, 0.86));
   color: #fff;
   font-size: 0.74rem;
   font-weight: 700;
@@ -3686,15 +3686,15 @@ svg:has(> use) {
 
 /* --------------------------------------------------------------------------
    23. Homepage — NEMA organizational colors
-   Logo palette: green #008030 / #009030, blue #0080d5, white.
+   Logo palette: green #005180 / #005b90, blue #0080d5, white.
    Scoped under `body.home` so every other page keeps its existing design.
    -------------------------------------------------------------------------- */
 .brand-stripe {
   height: 5px;
   background: linear-gradient(
     90deg,
-    #009030 0%,
-    #00734d 32%,
+    #005b90 0%,
+    #004973 32%,
     #0080d5 70%,
     #005c8f 100%
   );
@@ -3703,13 +3703,13 @@ svg:has(> use) {
 /* Hero — deep NEMA green into brand-blue gradient ---------------------------- */
 .home .hero {
   background:
-    radial-gradient(1050px 460px at 12% -12%, rgba(0, 205, 124, 0.22), transparent 55%),
-    radial-gradient(980px 520px at 94% 114%, rgba(0, 150, 224, 0.28), transparent 55%),
-    linear-gradient(126deg, #05522a 0%, #055633 32%, #055768 58%, #045d8c 82%, #035378 100%);
+    radial-gradient(1050px 460px at 12% -12%, rgba(0, 130, 205, 0.22), transparent 55%),
+    radial-gradient(980px 520px at 94% 114%, rgba(0, 142, 224, 0.28), transparent 55%),
+    linear-gradient(126deg, #053652 0%, #053856 32%, #054468 58%, #045d8c 82%, #034d78 100%);
 }
 
 .home .hero h1 .text-gradient {
-  background: linear-gradient(100deg, #7feec0 0%, #63e0b4 38%, #7cc8f0 100%);
+  background: linear-gradient(100deg, #7fc5ee 0%, #63b2e0 38%, #7cc8f0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -3721,7 +3721,7 @@ svg:has(> use) {
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-full);
-  color: #eafff4;
+  color: #eaf2ff;
   letter-spacing: 0.12em;
 }
 
@@ -3743,7 +3743,7 @@ svg:has(> use) {
 }
 
 .home .hero__trust {
-  color: #d5edde;
+  color: #d5deed;
   gap: 0.5rem 1.35rem;
 }
 
@@ -3755,7 +3755,7 @@ svg:has(> use) {
   box-sizing: content-box;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.14);
-  color: #8ff0c8;
+  color: #8fccf0;
 }
 
 .hero__shield {
@@ -3784,36 +3784,36 @@ svg:has(> use) {
   backdrop-filter: none;
   box-shadow:
     0 1px 0 0 rgba(255, 255, 255, 0.28),
-    0 34px 70px -32px rgba(2, 24, 16, 0.75);
+    0 34px 70px -32px rgba(2, 16, 24, 0.75);
 }
 
 .home .alert-spotlight::before {
   background: linear-gradient(
     150deg,
-    rgba(0, 144, 48, 0.65),
+    rgba(0, 91, 144, 0.65),
     transparent 45%,
     rgba(0, 128, 213, 0.6)
   );
 }
 
 .home .alert-spotlight h2 {
-  color: #052b1b;
+  color: #051d2b;
 }
 
 .home .alert-spotlight p {
-  color: #3b574e;
+  color: #3b4d57;
 }
 
 .home .alert-spotlight__meta {
-  border-block-color: rgba(6, 60, 40, 0.16);
+  border-block-color: rgba(6, 40, 60, 0.16);
 }
 
 .home .alert-spotlight__meta dt {
-  color: #5d7169;
+  color: #5d6471;
 }
 
 .home .alert-spotlight__meta dd {
-  color: #052b1b;
+  color: #051d2b;
 }
 
 .home .alert-spotlight .live-pill {
@@ -3827,7 +3827,7 @@ svg:has(> use) {
 }
 
 .home .hero-sim-note {
-  color: #4e6a60;
+  color: #4e606a;
 }
 
 .home .hero-sim-note a {
@@ -3841,16 +3841,16 @@ svg:has(> use) {
   padding-block: clamp(2.5rem, 5.5vw, 4.5rem);
   background:
     radial-gradient(760px 300px at 88% -40%, rgba(255, 255, 255, 0.16), transparent 62%),
-    radial-gradient(620px 280px at 0% 130%, rgba(0, 208, 128, 0.2), transparent 60%),
-    linear-gradient(115deg, #045038 0%, #005a3c 48%, #0072a8 100%);
+    radial-gradient(620px 280px at 0% 130%, rgba(0, 132, 208, 0.2), transparent 60%),
+    linear-gradient(115deg, #043450 0%, #00395a 48%, #006aa8 100%);
 }
 
 .home .impact .eyebrow {
-  color: #a5e9c6;
+  color: #a5d0e9;
 }
 
 .home .impact .eyebrow::before {
-  background: #a5e9c6;
+  background: #a5d0e9;
 }
 
 .home .impact .section-title {
@@ -3874,11 +3874,11 @@ svg:has(> use) {
 }
 
 .home .impact .stat__value small {
-  color: #bfe7d6;
+  color: #bfcee7;
 }
 
 .home .impact .stat__label {
-  color: #d9eee6;
+  color: #d9e1ee;
 }
 
 [data-theme="dark"] .home .impact .stat__value {
@@ -3916,12 +3916,12 @@ svg:has(> use) {
 
 /* Section tints -------------------------------------------------------------- */
 .home .section--alt {
-  background: #f1f8f4;
-  border-block-color: #d9ece2;
+  background: #f1f4f8;
+  border-block-color: #d9e0ec;
 }
 
 [data-theme="dark"] .home .section--alt {
-  background: #0c231b;
+  background: #0c1b23;
   border-block-color: rgba(255, 255, 255, 0.08);
 }
 
@@ -3929,16 +3929,16 @@ svg:has(> use) {
 .home .callout {
   background:
     radial-gradient(600px 240px at 90% -30%, rgba(255, 255, 255, 0.15), transparent 60%),
-    linear-gradient(130deg, #045038 0%, #005a3c 42%, #055a86 100%);
+    linear-gradient(130deg, #043450 0%, #00395a 42%, #055a86 100%);
 }
 
 .home .callout .field__hint {
-  color: #c5e6d8;
+  color: #c5d1e6;
 }
 
 /* Footer — green to blue ------------------------------------------------------ */
 .home .site-footer {
-  background: linear-gradient(140deg, #04452f 0%, #053b31 46%, #043a55 100%);
+  background: linear-gradient(140deg, #042d45 0%, #05273b 46%, #043755 100%);
 }
 
 /* Homepage responsive ---------------------------------------------------------- */
@@ -4096,11 +4096,11 @@ svg:has(> use) {
 }
 
 </style>
-  <link rel="stylesheet" href="assets/css/refresh.css?v=8">
-  <link rel="stylesheet" href="assets/css/cinema.css?v=2">
-<link rel="stylesheet" href="assets/css/chrome.css?v=6">
-<link rel="stylesheet" href="assets/css/braviq-interior.css?v=2">
-<link rel="stylesheet" href="assets/css/fonts.css?v=1"></head>
+  <link rel="stylesheet" href="assets/css/refresh.css?v=9">
+  <link rel="stylesheet" href="assets/css/cinema.css?v=3">
+<link rel="stylesheet" href="assets/css/chrome.css?v=7">
+<link rel="stylesheet" href="assets/css/braviq-interior.css?v=3">
+<link rel="stylesheet" href="assets/css/fonts.css?v=2"></head>
 <body class="cinema">
   <div class="grain" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -4131,7 +4131,6 @@ svg:has(> use) {
             <a href="media.html" aria-current="page"><span>Media gallery</span><em>Photos, video, graphics</em></a>
             <a href="archive.html"><span>Archive</span><em>Historic records</em></a>
             <a href="report.html"><span>Report a disaster</span><em>Route an incident to NEMA</em></a>
-            <a href="index.html#faq"><span>FAQ</span><em>Frequently asked questions</em></a>
           </div>
         </div>
       </nav>
@@ -4161,7 +4160,6 @@ svg:has(> use) {
         <a href="media.html" aria-current="page">Media gallery</a>
         <a href="archive.html">Archive</a>
         <a href="report.html">Report a disaster</a>
-        <a href="index.html#faq">FAQ</a>
         <div class="nav__drawersocials">
           <a href="https://www.facebook.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.3H8.2v2.8h2.4V21h3z"/></svg></a>
           <a href="https://twitter.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>

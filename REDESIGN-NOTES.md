@@ -478,3 +478,49 @@ lockup keeps its original mono treatment. Cache versions bumped
 (braviq v7 / chrome v6 / cinema v2 / cyphra v4). QA: 38/38 regression,
 computed-style asserts on index + interior + mobile (no 390px overflow),
 VLM review confirms balance with the 40px round badge.
+
+## NEMA-logo palette re-skin + animated stats (latest)
+
+Two changes shipped together:
+
+1. **Logo palette everywhere** — colors extracted programmatically from
+   assets/img/lovable/nema-logo.png: azure #008ee2 (primary), green #009030
+   (secondary), deep navy #00314e, white, black. scripts/logo_palette.py
+   remapped the whole green accent system to logo azure (primary #00794e ->
+   #008ee2, deep #005c3a -> #005c9e, HUD bright #00c26e -> #00a3f7) across 9
+   stylesheets AND the <style> blocks of 188 pages (~22,000 color values):
+   kickers, buttons, hover glows, links, hero veil radial, section tints now
+   cool navy-hued. Alert reds and warning ambers kept their emergency
+   semantics; the interior page-hero eyebrow was also moved from red to azure
+   (cinema.css body.cinema .page-hero .eyebrow — red now reserved for real
+   alerts only). Two-tone accent system: primary section tags (kicker) azure,
+   secondary micro-labels (eyebrow2) logo green with green accent bar; map
+   zonal legend/pins green vs headquarters blue vs operations amber.
+2. **Stat count-up** — the homepage metric numerals (14,118 / 6 / 24)
+   now count from 0 with an easeOutCubic 1.4s animation when the stats
+   section scrolls into view (IntersectionObserver, scripts/add_countup.js
+   inline in index.html); the /7 suffix markup is preserved;
+   prefers-reduced-motion users get the final values instantly.
+
+QA: regression extended to 47 checks — palette computed-color asserts
+(kicker/button azure, eyebrow2 green), count-up armed-at-0 / final-value /
+counted-flag asserts, plus the full prior suite. 47/47 PASS. VLM review of
+hero/stats/about/locations: coherent azure+green professional look, no
+contrast or clash issues (its one flag — red "Find Us" label — fixed and
+re-verified).
+
+## Section-label dash trim (latest)
+
+The mono section tags dropped their em-dashes: "01 — About" is now
+"01 About" (all six homepage kickers). Prose em-dashes in copy and metadata
+untouched.
+
+## FAQ section removed (latest)
+
+The "Frequently asked questions" section is gone from the homepage
+(section markup, the 06 chapter-rail entry, desktop + drawer nav links, the
+accordion JS block and its scrollspy id), and all 342 nav/drawer links
+pointing at index.html#faq were removed from the other 171 pages
+(scripts/remove_faq.py). The signup section follows Reports directly.
+Regression asserts the removal (no #faq anchors or links anywhere) —
+index-cinema.html kept as the untouched reference page.

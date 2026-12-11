@@ -55,7 +55,7 @@ body.cinema .media-contact__card .eyebrow::before {
    numbers (was attr(data-chapter), which no page sets) */
 body.cinema .section-head__text::after {
   content: counter(brvch, decimal-leading-zero);
-  -webkit-text-stroke: 1px rgba(0, 194, 110, 0.14);
+  -webkit-text-stroke: 1px rgba(0, 163, 247, 0.14);
   color: transparent;
 }
 
@@ -80,7 +80,7 @@ body.cinema .section-lede {
 /* alternating bands get a whisper of depth, like the homepage bg-2 chapters */
 body.cinema .section--alt {
   background:
-    radial-gradient(90% 120% at 85% -20%, rgba(0, 135, 81, 0.07) 0%, transparent 60%),
+    radial-gradient(90% 120% at 85% -20%, rgba(0, 86, 135, 0.07) 0%, transparent 60%),
     var(--cin-bg-2);
 }
 
@@ -204,11 +204,11 @@ body.cinema .resource:hover,
 body.cinema .alert-card:hover,
 body.cinema .news-item:hover,
 body.cinema .guide-card:hover {
-  border-color: rgba(0, 121, 78, 0.55);
+  border-color: rgba(0, 142, 226, 0.55);
   transform: translateY(-4px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 14px 34px rgba(17, 21, 15, 0.14);
+    0 14px 34px rgba(15, 19, 21, 0.14);
 }
 /* portraits and card imagery sit slightly back, like the homepage ops grid */
 body.cinema .person-card__media img,
@@ -250,7 +250,7 @@ body.cinema .article-figure figcaption {
 body.cinema .prose a {
   color: var(--cin-green);
   text-decoration: underline;
-  text-decoration-color: rgba(0, 121, 78, 0.45);
+  text-decoration-color: rgba(0, 142, 226, 0.45);
   text-underline-offset: 3px;
 }
 body.cinema .prose a:hover {
@@ -292,7 +292,7 @@ body.cinema .article-pager__link {
   transition: border-color 0.25s var(--cin-ease), transform 0.25s var(--cin-ease);
 }
 body.cinema .article-pager__link:hover {
-  border-color: rgba(0, 121, 78, 0.55);
+  border-color: rgba(0, 142, 226, 0.55);
   transform: translateY(-3px);
 }
 /* related reading rows */
@@ -349,11 +349,11 @@ body.cinema tbody tr:hover {
    9. Ticker — HUD strip polish (kept as a dark editorial accent band)
    -------------------------------------------------------------------------- */
 body.cinema .ticker {
-  background: #0d0f0c;
-  border-bottom: 1px solid rgba(0, 194, 110, 0.16);
+  background: #0c0d0f;
+  border-bottom: 1px solid rgba(0, 163, 247, 0.16);
 }
 body.cinema .ticker__label { color: #ff5a4e; }
-body.cinema .ticker__item { color: #8f9a90; border-left-color: rgba(255, 255, 255, 0.14); }
+body.cinema .ticker__item { color: #8f939a; border-left-color: rgba(255, 255, 255, 0.14); }
 body.cinema .ticker__item strong { color: #f1f4f0; }
 
 /* --------------------------------------------------------------------------
@@ -418,10 +418,10 @@ body.cinema .social-links a {
 }
 body.cinema .social-links a:hover {
   color: var(--cin-green);
-  border-color: rgba(0, 121, 78, 0.45);
+  border-color: rgba(0, 142, 226, 0.45);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 3px 14px rgba(0, 121, 78, 0.18);
+    0 3px 14px rgba(0, 142, 226, 0.18);
   transform: translateY(-2px);
 }
 body.cinema .footer-col a {
@@ -444,12 +444,12 @@ body.cinema .back-to-top {
   color: var(--cin-muted);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 10px 26px rgba(17, 21, 15, 0.16);
+    0 10px 26px rgba(15, 19, 21, 0.16);
   transition: color 0.2s, border-color 0.2s, transform 0.25s var(--cin-ease);
 }
 body.cinema .back-to-top:hover {
   color: var(--cin-green);
-  border-color: rgba(0, 121, 78, 0.5);
+  border-color: rgba(0, 142, 226, 0.5);
   transform: translateY(-3px);
 }
 
@@ -556,7 +556,7 @@ body.cinema .state-chips span {
   background: var(--cin-bg-2);
 }
 body.cinema .location-card:hover .state-chips span {
-  border-color: rgba(0, 121, 78, 0.4);
+  border-color: rgba(0, 142, 226, 0.4);
   color: var(--cin-green);
 }
 
@@ -735,7 +735,7 @@ body.cinema .map-filter__dot {
   margin-right: 0.45rem;
   background: var(--cin-muted);
 }
-body.cinema .map-filter__dot--zonal { background: var(--cin-green); }
+body.cinema .map-filter__dot--zonal { background: #009030; } /* NEMA logo green */
 body.cinema .map-filter__dot--operations { background: var(--cin-amber); }
 body.cinema .map-note {
   color: var(--cin-faint);
@@ -746,7 +746,7 @@ body.cinema .map-frame--embed {
   overflow: hidden;
   border: 1px solid var(--cin-border);
   border-radius: var(--radius-md, 10px);
-  background: #eef1ec;
+  background: #eceef1;
 }
 body.cinema .map-frame--embed iframe {
   display: block;
@@ -779,7 +779,7 @@ body.cinema .archive-current {
   align-items: center;
   gap: 1.6rem;
   flex-wrap: wrap;
-  border: 1px solid rgba(0, 121, 78, 0.4);
+  border: 1px solid rgba(0, 142, 226, 0.4);
   border-radius: 2px;
   background: var(--cin-green-dim);
   padding: 1.25rem 1.4rem;
