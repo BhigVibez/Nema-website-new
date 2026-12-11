@@ -454,3 +454,13 @@ professional, mature type system at the request of the site owner:
   h1 + kicker, pills, radii, Leaflet, overflow at three viewports) —
   38/38 PASS. VLM screenshot review: geometric sans confirmed rendering,
   professional and clean, no layout regressions.
+
+## Navbar wordmark trim (latest)
+
+Removed the "Nigeria" wordmark beside NEMA from the top navbar brand
+lockup on all 172 pages that had it (scripts/remove_nav_nigeria.py) — the
+nav now shows the round agency badge + "NEMA" only. The footer lockup is
+untouched: its <span class="brand__sub">National Emergency Management
+Agency</span> spells out the full agency name (different content, kept for
+context/accessibility). QA: 38/38 regression checks pass, VLM review of
+index + interior navbars confirms clean alignment.
