@@ -227,11 +227,19 @@ body.cinema .site-header {
   border-bottom: 1px solid var(--cin-border);
 }
 
-body.cinema .brand__name {
+body.cinema .nav .brand__name {
   color: var(--cin-text);
-  font-family: var(--cin-font-mono);
-  letter-spacing: 0.3em;
-  font-weight: 600;
+  font-family: var(--font);
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  font-size: 1.45rem;
+}
+
+@media (max-width: 560px) {
+  body.cinema .nav .brand__name {
+    font-size: 1.15rem;
+    letter-spacing: 0.14em;
+  }
 }
 
 body.cinema .brand__sub {

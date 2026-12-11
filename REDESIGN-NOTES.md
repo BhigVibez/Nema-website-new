@@ -464,3 +464,17 @@ untouched: its <span class="brand__sub">National Emergency Management
 Agency</span> spells out the full agency name (different content, kept for
 context/accessibility). QA: 38/38 regression checks pass, VLM review of
 index + interior navbars confirms clean alignment.
+
+## Navbar NEMA wordmark — bold + big (latest)
+
+Following the "Nigeria" trim, the nav wordmark is now a proper brand
+statement: Montserrat weight 800 (ExtraBold), 1.45rem (23.2px) desktop /
+1.15rem mobile, letter-spacing tightened to 0.04-0.08em (was 0.22-0.3em).
+Unified across all layers — braviq.css + chrome.css + cinema.css + cyphra.css
+— and the interior nav wordmark switched from the mono HUD face to
+Montserrat so weight 800 is a real cut, not faux-bold (IBM Plex Mono tops
+out at 600). cinema.css rule scoped to body.cinema .nav so the footer
+lockup keeps its original mono treatment. Cache versions bumped
+(braviq v7 / chrome v6 / cinema v2 / cyphra v4). QA: 38/38 regression,
+computed-style asserts on index + interior + mobile (no 390px overflow),
+VLM review confirms balance with the 40px round badge.

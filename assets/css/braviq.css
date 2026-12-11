@@ -186,7 +186,7 @@ img { max-width: 100%; display: block; }
 }
 .nav .brand__name {
   font-family: "Montserrat", "Inter", system-ui, sans-serif;
-  font-weight: 700; letter-spacing: 0.22em; font-size: 1.04rem;
+  font-weight: 800; letter-spacing: 0.08em; font-size: 1.45rem;
   color: var(--pill-ink);
 }
 .nav .brand__sub {
@@ -404,7 +404,7 @@ img { max-width: 100%; display: block; }
 }
 @media (max-width: 560px) {
   .nav .brand__sub { display: none; }
-  .nav .brand__name { font-size: 0.95rem; letter-spacing: 0.18em; }
+  .nav .brand__name { font-size: 1.15rem; letter-spacing: 0.14em; }
   .nav .brand img { width: 34px; height: 34px; }
   .nav__cta--call { min-height: 42px; padding-left: 0.95rem; }
   .nav__ctaarrow { width: 28px; height: 28px; }
