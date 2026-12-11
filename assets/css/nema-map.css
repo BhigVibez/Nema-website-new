@@ -1,0 +1,387 @@
+/* NEMA interactive office map (Leaflet) — locations.html
+ * Extracted from expansion.css for the cinema design stack; design tokens
+ * (--brand-*, --surface*, --step--1, --radius-*, --ease, --font-sans...) are
+ * defined in refresh.css, which locations.html already loads.
+ */
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.map-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.map-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--step--1);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.map-filter:hover {
+  border-color: var(--brand-300);
+  color: var(--text);
+}
+
+.map-filter[aria-pressed="true"] {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+  color: #ffffff;
+}
+
+.map-filter__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.map-filter__dot--zonal {
+  background: #008751;
+}
+
+.map-filter__dot--operations {
+  background: #b45309;
+}
+
+.map-filter__dot--headquarters {
+  background: #1d4ed8;
+}
+
+.map-basemap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.map-basemap__label {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+/* --- Leaflet markers (pins) --- */
+.nema-pin-wrap {
+  border: 0;
+  background: none;
+}
+
+.nema-pin {
+  display: block;
+  width: 24px;
+  height: 30px;
+  color: var(--pin-color, #008751);
+  filter: drop-shadow(0 3px 5px rgba(4, 24, 16, 0.32));
+  transition: transform 0.18s var(--ease);
+}
+
+.nema-pin svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.leaflet-marker-icon:hover .nema-pin,
+.leaflet-marker-icon:focus .nema-pin {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* --- Leaflet chrome refinements --- */
+.leaflet-container {
+  background: var(--surface-2);
+  font-family: var(--font-sans);
+}
+
+.leaflet-container a {
+  color: var(--link);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.leaflet-popup-content {
+  margin: 0.9rem 1rem;
+}
+
+.leaflet-popup-content .nema-info {
+  max-width: 260px;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 10px;
+}
+
+/* --- Map + legend layout --- */
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.map-layout > * {
+  min-width: 0;
+}
+
+.map-frame {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 430px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--ink-100);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-frame__canvas,
+.map-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-frame__canvas {
+  background:
+    radial-gradient(120% 120% at 20% 10%, rgba(0, 135, 81, 0.12), transparent 55%),
+    var(--surface-2);
+}
+
+.map-note {
+  margin: 0.7rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand-500);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+/* --- Legend (map index; click flies to the pin) --- */
+.map-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  list-style: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+}
+
+.map-legend__item[hidden] {
+  display: none;
+}
+
+.map-legend__btn {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.55rem 0.6rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-legend__btn:hover,
+.map-legend__btn:focus-visible {
+  background: var(--brand-50);
+}
+
+.map-legend__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+}
+
+.map-legend__dot--zonal {
+  background: #008751;
+}
+
+.map-legend__dot--operations {
+  background: #b45309;
+}
+
+.map-legend__dot--headquarters {
+  background: #1d4ed8;
+}
+
+.map-legend__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--step--1);
+  line-height: 1.3;
+}
+
+.map-legend__text strong {
+  font-weight: 700;
+}
+
+.map-legend__text span {
+  color: var(--text-muted);
+}
+
+.map-legend__link {
+  flex: none;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--link);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.map-legend__link:hover {
+  text-decoration: underline;
+}
+
+/* --- Popup card content --- */
+.nema-info {
+  max-width: 260px;
+  color: #172033;
+  font-family: var(--font-sans);
+}
+
+.nema-info__type {
+  margin: 0 0 0.15rem;
+  color: #5b6b7f;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.nema-info__title {
+  margin: 0 0 0.35rem;
+  color: #0b3d2c;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.nema-info__meta {
+  margin: 0 0 0.4rem;
+  color: #334155;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.nema-info__links {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.nema-info__links a {
+  color: #00734d;
+}
+
+@media (max-width: 860px) {
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-frame {
+    min-height: 340px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .map-legend {
+    max-height: 320px;
+  }
+}
+
+/* --- Overlapping-office chips inside popups --- */
+.nema-info__also {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.nema-info__also p {
+  margin: 0 0 0.3rem;
+  color: #5b6b7f;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.nema-info__also ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nema-info__also-btn {
+  display: block;
+  width: 100%;
+  margin: 0.2rem 0;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #0b3d2c;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nema-info__also-btn:hover {
+  border-color: #00734d;
+  background: #ecfdf5;
+}

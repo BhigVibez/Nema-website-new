@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en-NG" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEMA — Prepared. Responsive. Resilient.</title>
+  <meta name="description" content="National Emergency Management Agency. Live flood and disaster alerts, preparedness guidance, relief coordination and the free 112 emergency line for every state in Nigeria.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NEMA Nigeria">
+  <meta property="og:title" content="NEMA — Prepared. Responsive. Resilient.">
+  <meta property="og:description" content="From the alert to the relief — emergency management for every community in Nigeria.">
+  <link rel="icon" href="assets/img/lovable/nema-logo.png">
+  <link rel="preload" href="assets/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/braviq.css?v=6">
+  <link rel="stylesheet" href="assets/css/paper.css?v=3">
+  <link rel="stylesheet" href="assets/css/cyphra.css?v=3">
+<link rel="stylesheet" href="assets/css/fonts.css?v=1"></head>
+<body class="cyphra">
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- Stage 2 · Navigation center (sticky, follows the page) ---------------- -->
+  <header class="nav" id="sitenav">
+    <div class="wrap">
+      <a class="brand" href="#start" aria-label="NEMA — National Emergency Management Agency, top">
+        <img src="assets/img/lovable/nema-logo.png" alt="" width="40" height="40">
+        <span>
+          <span class="brand__name">NEMA</span>
+          <span class="brand__sub">Nigeria</span>
+        </span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="about.html#leadership">DG Office</a>
+        <a href="departments.html">Departments</a>
+        <div class="nav__more">
+          <button class="nav__morebtn" id="moreBtn" type="button" aria-expanded="false" aria-controls="moreMenu" aria-haspopup="true">
+            More <span class="nav__chev" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="nav__menu" id="moreMenu">
+            <a href="alerts.html"><span>Active alerts</span><em>Live flood &amp; disaster warnings</em></a>
+            <a href="news.html"><span>News &amp; operations</span><em>Field reports and updates</em></a>
+            <a href="prepare.html"><span>Preparedness</span><em>Guidance for communities</em></a>
+            <a href="locations.html"><span>Zonal offices</span><em>36 states + FCT coverage</em></a>
+            <a href="media.html"><span>Media gallery</span><em>Photos, video, graphics</em></a>
+            <a href="archive.html"><span>Archive</span><em>Historic records</em></a>
+            <a href="report.html"><span>Report a disaster</span><em>Route an incident to NEMA</em></a>
+            <a href="#faq"><span>FAQ</span><em>Frequently asked questions</em></a>
+          </div>
+        </div>
+      </nav>
+      <div class="nav__end">
+        <div class="nav__socials">
+          <a href="https://www.facebook.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.3H8.2v2.8h2.4V21h3z"/></svg></a>
+          <a href="https://twitter.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+          <a href="https://www.instagram.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></a>
+          <a href="https://youtube.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.3V8.7l5.3 3.3L10 15.3z"/></svg></a>
+        </div>
+        <a class="nav__cta nav__cta--call" href="tel:112">Call 112<span class="nav__ctaarrow" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <button class="nav__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+          <span class="nav__burgerbar"></span><span class="nav__burgerbar"></span><span class="nav__burgerbar"></span>
+        </button>
+      </div>
+    </div>
+    <div class="nav__drawer" id="navDrawer">
+      <nav aria-label="Mobile">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="about.html#leadership">DG Office</a>
+        <a href="departments.html">Departments</a>
+        <a href="alerts.html">Active alerts</a>
+        <a href="news.html">News &amp; operations</a>
+        <a href="prepare.html">Preparedness</a>
+        <a href="locations.html">Zonal offices</a>
+        <a href="media.html">Media gallery</a>
+        <a href="archive.html">Archive</a>
+        <a href="report.html">Report a disaster</a>
+        <a href="#faq">FAQ</a>
+        <div class="nav__drawersocials">
+          <a href="https://www.facebook.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.6 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.4c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.3H8.2v2.8h2.4V21h3z"/></svg></a>
+          <a href="https://twitter.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+          <a href="https://www.instagram.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg></a>
+          <a href="https://youtube.com/nemanigeria" target="_blank" rel="noopener" aria-label="NEMA on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.9 4.8 12 4.8 12 4.8s-5.9 0-7.6.4a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.7.4 7.6.4 7.6.4s5.9 0 7.6-.4a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.3V8.7l5.3 3.3L10 15.3z"/></svg></a>
+        </div>
+        <a class="nav__drawercta" href="tel:112">Call 112 — free, 24/7</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Chapter index --------------------------------------------------------- -->
+  <nav class="chapters" aria-label="Chapters">
+    <a href="#start" data-ch="start"><span>00</span><span class="tick"></span><span class="lbl">Start</span></a>
+    <a href="#about" data-ch="about"><span>01</span><span class="tick"></span><span class="lbl">About</span></a>
+    <a href="#stats" data-ch="stats"><span>02</span><span class="tick"></span><span class="lbl">Stats</span></a>
+    <a href="#awareness" data-ch="awareness"><span>03</span><span class="tick"></span><span class="lbl">Awareness</span></a>
+    <a href="#articles" data-ch="articles"><span>04</span><span class="tick"></span><span class="lbl">Articles</span></a>
+    <a href="#reports" data-ch="reports"><span>05</span><span class="tick"></span><span class="lbl">Reports</span></a>
+    <a href="#faq" data-ch="faq"><span>06</span><span class="tick"></span><span class="lbl">FAQ</span></a>
+  </nav>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <main id="main">
+
+    <!-- 00 · Start — scroll-driven relief feed -------------------------------- -->
+    <section class="hero seq" id="start">
+      <div class="hero__stage">
+        <div class="hero__seq" aria-hidden="true">
+          <div class="frame is-on" style="background-image:url('assets/img/news/37632-hero.jpg')"></div>
+          <div class="frame" style="background-image:url('assets/img/news/37636.jpg')"></div>
+          <div class="frame" style="background-image:url('assets/img/hero/field-camp.jpg')"></div>
+          <div class="frame" style="background-image:url('assets/img/hero/field-briefing.jpg')"></div>
+          <div class="frame" style="background-image:url('assets/img/hero/field-assessment.jpg')"></div>
+        </div>
+        <div class="hero__veil" aria-hidden="true"></div>
+
+        <div class="hud" aria-hidden="true">
+          <div class="row row--top">
+            <span>NEMA / SITUATION ROOM &middot; ABUJA</span>
+          </div>
+          <div class="row row--bottom">
+            <span class="hide-s">MONITORING &middot; 36 STATES + FCT</span>
+            <span class="hide-s">FEED &middot; SAT / GSM / 112</span>
+            <span id="seqHud">00 / 05 &middot; START</span>
+          </div>
+        </div>
+
+        <div class="wrap hero__content">
+          <h1>Prepared. Responsive. <span class="grad">Resilient.</span></h1>
+          <p class="hero__studio">National Emergency Management Agency</p>
+          <p class="hero__tag">The federal agency coordinating disaster preparedness, response and recovery across Nigeria.</p>
+          <div class="hero__cta">
+            <a class="btn-solid" href="alerts.html">View active alerts &#8594;</a>
+            <a class="ghost ghost--red" href="report.html">Report an emergency</a>
+          </div>
+        </div>
+
+        <a class="news__caption" id="newsCap" href="news/37632.html">
+          <span class="news__feed"><span class="rec-dot"></span> <span id="newsCount">NEWS 01 / 05</span> <span class="news__meta" id="newsMeta">Operations &middot; 06 Aug 2026</span></span>
+          <span class="news__title" id="newsTitle">NEMA DG Activates National Emergency Operations Centre for 2026 Flood Response</span>
+          <span class="news__more">Read the story &#8594;</span>
+        </a>
+        <div class="seq__bar" aria-hidden="true"><i id="seqBar"></i></div>
+
+        <a class="scrollcue" href="#functions">
+          Scroll &middot; the response begins
+          <span class="arr">&#8595;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 01 · About — 3D rotation cards + history + principles ----------------- -->
+    <section class="chapter" id="about">
+      <div class="wrap">
+        <p class="kicker">01 — About</p>
+        <h2 class="h2 rv">About the agency.</h2>
+        <p class="lede rv">The mandate, the history and the principles behind the national response &mdash; from the establishing Act of 1999 to the six zonal offices of today.</p>
+
+        <div class="about__grid">
+          <div class="about3d rv" aria-label="NEMA response imagery">
+            <figure class="a3d a3d--1">
+              <img src="assets/img/hero/about-boat.jpg" alt="NEMA search-and-rescue boat team on the water" loading="lazy">
+              <figcaption><b>Respond</b><span>Rescue teams on the water</span></figcaption>
+            </figure>
+            <figure class="a3d a3d--2">
+              <img src="assets/img/hero/field-community.jpg" alt="NEMA team running a water-safety briefing with a community" loading="lazy">
+              <figcaption><b>Prepare</b><span>Water-safety briefing in the field</span></figcaption>
+            </figure>
+            <figure class="a3d a3d--3">
+              <img src="assets/img/hero/about-evac.jpg" alt="Boat evacuation of residents wearing life vests" loading="lazy">
+              <figcaption><b>Evacuate</b><span>From rising water to dry ground</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="about__side">
+            <div class="about__hist rv">
+              <p class="eyebrow2">A short history</p>
+              <p>Created by the Act that established it in <b>1999</b>, NEMA formulates policy on all disaster-management activity in Nigeria and coordinates plans and programmes for efficient, effective response at national level — through the headquarters in Abuja, <b>six zonal offices</b>, state emergency management agencies and local committees.</p>
+              <p>It also monitors the preparedness of every organisation involved in disaster management — before the season, not after the loss.</p>
+            </div>
+            <div class="about__mission rv">
+              <p class="eyebrow2">Mission</p>
+              <blockquote>To coordinate and facilitate disaster management activities aimed at reducing risks, enhancing preparedness, and ensuring effective response and recovery across Nigeria.</blockquote>
+            </div>
+            <div class="about__pillars rv">
+              <p class="eyebrow2">The pillars</p>
+              <ol>
+                <li><b>Prepare</b><span>Public education, drills and early warning before a hazard strikes.</span></li>
+                <li><b>Mitigate</b><span>Risk mapping, GIS analysis and planning that reduce impact.</span></li>
+                <li><b>Respond</b><span>Search &amp; rescue, relief distribution and partner coordination.</span></li>
+                <li><b>Recover</b><span>Rehabilitation that lets communities stand again.</span></li>
+              </ol>
+            </div>
+            <div class="about__dg rv">
+              <img src="assets/img/lovable/news-dg-nema.jpg" alt="Mrs. Zubaida Umar, Director General of NEMA" loading="lazy">
+              <p><b>Mrs. Zubaida Umar</b><br>Director General, NEMA<br><a href="about.html#leadership">The DG&rsquo;s office &#8594;</a></p>
+            </div>
+          </div>
+        </div>
+
+        <p class="chapter__foot rv"><a class="link-arrow" href="about.html">Full mandate, milestones &amp; zonal offices &#8594;</a></p>
+      </div>
+    </section>
+
+    <!-- 02 · Stats of work done -------------------------------------------------- -->
+    <section class="chapter" id="stats">
+      <div class="wrap">
+        <p class="kicker">02 — Statistics</p>
+        <h2 class="h2 rv">The work, in numbers.</h2>
+        <p class="lede rv">Verified indicators from NEMA&rsquo;s public archive and the 2026 annual flood prediction.</p>
+
+        <div class="metrics">
+          <div class="metric rv">
+            <span class="metric__ctx">National &middot; Flood prediction 2026</span>
+            <span class="metric__n">14,118</span>
+            <span class="metric__t">Communities at high flood risk</span>
+            <span class="metric__d">Flagged in the annual prediction that drives pre-positioning.</span>
+            <span class="metric__eng">36 states + FCT covered</span>
+          </div>
+          <div class="metric rv">
+            <span class="metric__ctx">Response &middot; Nationwide</span>
+            <span class="metric__n">6</span>
+            <span class="metric__t">Zonal offices, one network</span>
+            <span class="metric__d">From Maiduguri to Port Harcourt — directed by the EOC in Abuja.</span>
+            <span class="metric__eng">EOC Abuja · coordinates all six</span>
+          </div>
+          <div class="metric rv">
+            <span class="metric__ctx">Operations &middot; National EOC</span>
+            <span class="metric__n">24<small>/7</small></span>
+            <span class="metric__t">The centre that never closes</span>
+            <span class="metric__d">Verified warnings are issued throughout the day and night.</span>
+            <span class="metric__eng">112 · free emergency line</span>
+          </div>
+        </div>
+        <p class="metrics__note">Figures from NEMA's public archive and the 2026 annual flood prediction.</p>
+      </div>
+    </section>
+
+    <!-- 03 · Awareness — scrolling cards + local presence ------------------------- -->
+    <section class="chapter awareness" id="awareness">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="kicker">03 — Preparedness</p>
+            <h2 class="h2 rv">Know before it happens.</h2>
+            <p class="lede rv">The essentials &mdash; what to pack, agree and practise before the season. Full guidance on <a class="inline-a" href="prepare.html">preparedness</a>.</p>
+          </div>
+          <a class="link-arrow rv" href="prepare.html">All guides &#8594;</a>
+        </div>
+      </div>
+      <div class="aware__rail" aria-label="Awareness cards scrolling">
+        <div class="aware__track">
+          <a class="aw rv" href="prepare.html#go-bag"><span class="aw__i">A1</span><h3>A go-bag that lasts 72 hours</h3><p>Water, torch, first aid, documents and medication — packed so you can carry it.</p></a>
+          <a class="aw rv" href="prepare.html#meeting-point"><span class="aw__i">A2</span><h3>Choose a meeting point</h3><p>Agree where your family gathers when phones fail or roads close.</p></a>
+          <a class="aw rv" href="prepare.html#numbers"><span class="aw__i">A3</span><h3>Save emergency numbers</h3><p>112 is free, 24/7 — store it before you need it, not during.</p></a>
+          <a class="aw rv" href="prepare.html#evacuation"><span class="aw__i">A4</span><h3>Map your evacuation route</h3><p>Walk it once in the dry season. In the wet one, you will not have time to learn it.</p></a>
+          <a class="aw rv" href="prepare.html#vulnerable"><span class="aw__i">A5</span><h3>Plan for the vulnerable</h3><p>Children, elders and people with disabilities need a name on the plan, not a footnote.</p></a>
+          <a class="aw rv" href="prepare.html#community"><span class="aw__i">A6</span><h3>Preparedness is a community act</h3><p>A street that drills together evacuates together. Practise before the rain.</p></a>
+          <a class="aw rv" href="prepare.html#flood"><span class="aw__i">A7</span><h3>Before, during and after</h3><p>Move before the water, never through it. Report, then verify, then rebuild.</p></a>
+          <a class="aw rv" href="prepare.html#agree"><span class="aw__i">A8</span><h3>Four things to agree today</h3><p>Meeting point, contact, route, kit. Four decisions that outlast the storm.</p></a>
+          <a class="aw aw--ghost" href="prepare.html" aria-hidden="true" tabindex="-1"><span class="aw__i">A+</span><h3>Every guide, in full</h3><p>Open the preparedness library &#8594;</p></a>
+          <a class="aw aw--ghost" href="prepare.html" aria-hidden="true" tabindex="-1"><span class="aw__i">A+</span><h3>Every guide, in full</h3><p>Open the preparedness library &#8594;</p></a>
+        </div>
+      </div>
+
+      <div class="wrap" id="presence">
+        <div class="presence rv">
+          <div class="presence__intro">
+            <p class="eyebrow2">Local presence</p>
+            <h3>Based in Abuja.<br>On the ground in every state.</h3>
+            <p>The headquarters at No. 8 Adetokunbo Ademola Crescent, Maitama, Abuja directs response through six zonal offices and the state emergency agencies — the same line, the same mandate, everywhere.</p>
+            <a class="link-arrow" href="locations.html">Find your nearest office &#8594;</a>
+          </div>
+        <div class="presence__map">
+          <svg class="nmap" viewBox="0 0 1200 1020" role="group" aria-label="Map of Nigeria — NEMA headquarters and the six zonal directorates">
+            <title>Map of Nigeria — NEMA headquarters and the six zonal directorates</title>
+            <g class="ngrid" aria-hidden="true">
+              <line x1="160" y1="0" x2="160" y2="1020"/><line x1="360" y1="0" x2="360" y2="1020"/>
+              <line x1="560" y1="0" x2="560" y2="1020"/><line x1="760" y1="0" x2="760" y2="1020"/>
+              <line x1="960" y1="0" x2="960" y2="1020"/><line x1="1160" y1="0" x2="1160" y2="1020"/>
+              <line x1="0" y1="220" x2="1200" y2="220"/><line x1="0" y1="420" x2="1200" y2="420"/>
+              <line x1="0" y1="620" x2="1200" y2="620"/><line x1="0" y1="820" x2="1200" y2="820"/>
+              <text x="160" y="48" text-anchor="middle">4&#176;E</text>
+              <text x="360" y="48" text-anchor="middle">6&#176;E</text>
+              <text x="560" y="48" text-anchor="middle">8&#176;E</text>
+              <text x="760" y="48" text-anchor="middle">10&#176;E</text>
+              <text x="960" y="48" text-anchor="middle">12&#176;E</text>
+              <text x="1160" y="48" text-anchor="middle">14&#176;E</text>
+              <text x="16" y="228">6&#176;N</text>
+              <text x="16" y="428">8&#176;N</text>
+              <text x="16" y="628">10&#176;N</text>
+              <text x="16" y="828">12&#176;N</text>
+            </g>
+            <text class="nlabel" x="600" y="540" text-anchor="middle" aria-hidden="true">NIGERIA</text>
+            <g class="nwater" aria-hidden="true">
+              <path class="nriver" d="M175,230 L215,507 L310,600 L407,640 L439,806 L360,920 L335,990"/>
+              <path class="nriver" d="M1035,490 L860,565 L660,625 L407,640"/>
+              <path class="nlake" d="M1085,95 L1160,72 L1162,125 L1092,140 Z"/>
+            </g>
+            <path class="nland" d="M32,785 L85,685 L115,605 L137,515 L165,430 L195,325 L175,230 L265,120 L345,70 L410,57 L465,65 L545,85 L605,30 L670,85 L755,50 L815,32 L895,70 L990,95 L1075,115 L1165,95 L1135,235 L1090,380 L1035,490 L945,610 L865,720 L780,845 L715,925 L650,970 L620,985 L480,995 L360,1005 L290,960 L230,900 L180,845 L102,778 Z"/>
+            <g class="npins">
+              <a class="npin npin--hq" data-zone="hq" href="locations.html" data-label="Headquarters — Abuja · FCT" aria-label="NEMA Headquarters, Abuja">
+                <g transform="translate(506,514)"><g class="npin__g">
+                  <circle class="npin__hit" cx="0" cy="-30" r="46"/>
+                  <circle class="npin__pulse" r="24"/>
+                  <path class="npin__body" d="M0,0 C-10,-18 -26,-27 -26,-44 A26,26 0 1,1 26,-44 C26,-27 10,-18 0,0 Z"/>
+                  <circle class="npin__hole" cx="0" cy="-44" r="10"/>
+                </g></g>
+              </a>
+              <a class="npin" data-zone="nw" href="locations.html" data-label="North West — Kaduna" aria-label="North West Zonal Directorate, Kaduna">
+                <g transform="translate(504,368)"><g class="npin__g">
+                  <circle class="npin__hit" cx="0" cy="-30" r="46"/>
+                  <circle class="npin__pulse" r="24"/>
+                  <path class="npin__body" d="M0,0 C-10,-18 -26,-27 -26,-44 A26,26 0 1,1 26,-44 C26,-27 10,-18 0,0 Z"/>
+                  <circle class="npin__hole" cx="0" cy="-44" r="10"/>
+                </g></g>
+              </a>
+              <a class="npin" data-zone="nc" href="locations.html" data-label="North Central — Jos" aria-label="North Central Zonal Directorate, Jos">
+                <g transform="translate(647,431)"><g class="npin__g">
+                  <circle class="npin__hit" cx="0" cy="-30" r="46"/>
+                  <circle class="npin__pulse" r="24"/>
+                  <path class="npin__body" d="M0,0 C-10,-18 -26,-27 -26,-44 A26,26 0 1,1 26,-44 C26,-27 10,-18 0,0 Z"/>
+                  <circle class="npin__hole" cx="0" cy="-44" r="10"/>
+                </g></g>
+              </a>
+              <a class="npin" data-zone="ne" href="locations.html" data-label="North East — Maiduguri" aria-label="North East Zonal Directorate, Maiduguri">
+                <g transform="translate(1076,235)"><g class="npin__g">
+                  <circle class="npin__hit" cx="0" cy="-30" r="46"/>
+                  <circle class="npin__pulse" r="24"/>
+                  <path class="npin__body" d="M0,0 C-10,-18 -26,-27 -26,-44 A26,26 0 1,1 26,-44 C26,-27 10,-18 0,0 Z"/>
+                  <circle class="npin__hole" cx="0" cy="-44" r="10"/>
+                </g></g>
+              </a>
+              <a class="npin" data-zone="se" href="locations.html" data-label="South East — Enugu" aria-label="South East Zonal Directorate, Enugu">
+                <g transform="translate(511,776)"><g class="npin__g">
+                  <circle class="npin__hit" cx="0" cy="-30" r="46"/>
+                  <circle class="npin__pulse" r="24"/>
+                  <path class="npin__body" d="M0,0 C-10,-18 -26,-27 -26,-44 A26,26 0 1,1 26,-44 C26,-27 10,-18 0,0 Z"/>
+                  <circle class="npin__hole" cx="0" cy="-44" r="10"/>
+                </g></g>
+              </a>
+              <a class="npin" data-zone="ss" href="locations.html" data-label="South South — Port Harcourt" aria-label="South South Zonal Directorate, Port Harcourt">
+                <g transform="translate(459,941)"><g class="npin__g">
+                  <circle class="npin__hit" cx="0" cy="-30" r="46"/>
+                  <circle class="npin__pulse" r="24"/>
+                  <path class="npin__body" d="M0,0 C-10,-18 -26,-27 -26,-44 A26,26 0 1,1 26,-44 C26,-27 10,-18 0,0 Z"/>
+                  <circle class="npin__hole" cx="0" cy="-44" r="10"/>
+                </g></g>
+              </a>
+              <a class="npin" data-zone="sw" href="locations.html" data-label="South West — Lagos" aria-label="South West Zonal Directorate, Lagos">
+                <g transform="translate(96,761)"><g class="npin__g">
+                  <circle class="npin__hit" cx="0" cy="-30" r="46"/>
+                  <circle class="npin__pulse" r="24"/>
+                  <path class="npin__body" d="M0,0 C-10,-18 -26,-27 -26,-44 A26,26 0 1,1 26,-44 C26,-27 10,-18 0,0 Z"/>
+                  <circle class="npin__hole" cx="0" cy="-44" r="10"/>
+                </g></g>
+              </a>
+            </g>
+          </svg>
+          <div class="nlegend">
+            <span class="nlegend__item nlegend__item--hq" data-zone="hq"><i></i>HQ &#183; Abuja</span>
+            <span class="nlegend__item" data-zone="nw"><i></i>North West &#183; Kaduna</span>
+            <span class="nlegend__item" data-zone="nc"><i></i>North Central &#183; Jos</span>
+            <span class="nlegend__item" data-zone="ne"><i></i>North East &#183; Maiduguri</span>
+            <span class="nlegend__item" data-zone="se"><i></i>South East &#183; Enugu</span>
+            <span class="nlegend__item" data-zone="ss"><i></i>South South &#183; Port Harcourt</span>
+            <span class="nlegend__item" data-zone="sw"><i></i>South West &#183; Lagos</span>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Articles & Events ----------------------------------------------------- -->
+    <section class="chapter" id="articles">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="kicker">04 — News</p>
+            <h2 class="h2 rv">Latest news and operations.</h2>
+            <p class="lede rv">Latest reports and briefings from operations, leadership and the EOC — as they happen, across the states.</p>
+          </div>
+          <a class="link-arrow rv" href="news.html">All articles &#8594;</a>
+        </div>
+
+        <div class="ops">
+          <a class="op rv" href="news/37628.html">
+            <span class="op__img"><img src="assets/img/news/37628.jpg" alt="NEMA DG reaffirms commitment to space technology" loading="lazy"></span>
+            <span class="op__body">
+              <span class="op__meta">Technology<span class="dot">·</span>31 Jul 2026</span>
+              <h3>Space Technology for Disaster Management</h3>
+              <p>Satellite data joins the warning chain — from orbit to the last mile.</p>
+            </span>
+          </a>
+          <a class="op rv" href="news/37647.html">
+            <span class="op__img"><img src="assets/img/news/37647.jpg" alt="NEMA leadership briefing" loading="lazy"></span>
+            <span class="op__body">
+              <span class="op__meta">Feature<span class="dot">·</span>Leadership</span>
+              <h3>Driving NEMA's Shift from Reaction to Preparedness</h3>
+              <p>How the DG is moving the agency upstream of the disaster.</p>
+            </span>
+          </a>
+          <a class="op rv" href="news/19958.html">
+            <span class="op__img"><img src="assets/img/news/19958.jpg" alt="NEMA response camp with relief tents in Kaduna State" loading="lazy"></span>
+            <span class="op__body">
+              <span class="op__meta">Response<span class="dot">·</span>06 Sep 2025</span>
+              <h3>NEMA Responds to Flood in Kaduna State</h3>
+              <p>Kaduna Operations Office deploys after rainfall submerges whole communities.</p>
+            </span>
+          </a>
+          <a class="op rv" href="news/19943.html">
+            <span class="op__img"><img src="assets/img/news/19943.jpg" alt="Relief items being distributed to flood victims in Uyo" loading="lazy"></span>
+            <span class="op__body">
+              <span class="op__meta">Relief<span class="dot">·</span>Sep 2025</span>
+              <h3>Relief Distribution · Uyo, Akwa Ibom</h3>
+              <p>Relief items reach flood victims within days of verification.</p>
+            </span>
+          </a>
+          <a class="op rv" href="news/19939.html">
+            <span class="op__img"><img src="assets/img/news/19939.jpg" alt="NEMA officials at a flood coordination meeting in Enugu" loading="lazy"></span>
+            <span class="op__body">
+              <span class="op__meta">Coordination<span class="dot">·</span>Sep 2025</span>
+              <h3>Anticipatory Flood Actions · Enugu</h3>
+              <p>NEMA joins the state coordination meeting on anticipatory action.</p>
+            </span>
+          </a>
+          <a class="op op--archive rv" href="news.html">
+            <span class="op__body">
+              <span class="op__meta">Archive<span class="dot">·</span>2004 — today</span>
+              <h3>3,019 stories and counting</h3>
+              <p>Two decades of operations, partnerships and press releases.</p>
+              <span class="tile__more" style="margin-top:.6rem">Browse the archive &#8594;</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Reports ----------------------------------------------------------------- -->
+    <section class="chapter reports" id="reports">
+      <div class="wrap">
+        <div class="head-row">
+          <div>
+            <p class="kicker">05 — Reports</p>
+            <h2 class="h2 rv">Reports and publications.</h2>
+            <p class="lede rv">Situation reports, water levels and documentation — verified records, open to the public they serve.</p>
+          </div>
+        </div>
+
+        <div class="reps">
+          <a class="rep rv" href="pages/situation-reports.html">
+            <span class="rep__no">R1</span>
+            <h3>Situation reports</h3>
+            <p>Verified incident and response reporting, per operation.</p>
+            <span class="rep__more">Open &#8594;</span>
+          </a>
+          <a class="rep rv" href="pages/download-daily-flood-water-level-report.html">
+            <span class="rep__no">R2</span>
+            <h3>Daily flood water levels</h3>
+            <p>The day's readings from monitored rivers and dams.</p>
+            <span class="rep__more">Download &#8594;</span>
+          </a>
+          <a class="rep rv" href="pages/download-documentations.html">
+            <span class="rep__no">R3</span>
+            <h3>Documentations</h3>
+            <p>Policies, plans and official NEMA publications.</p>
+            <span class="rep__more">Download &#8594;</span>
+          </a>
+          <a class="rep rv" href="pages/newsletter.html">
+            <span class="rep__no">R4</span>
+            <h3>Newsletters</h3>
+            <p>The agency's periodic brief, in your inbox or archived here.</p>
+            <span class="rep__more">Open &#8594;</span>
+          </a>
+          <a class="rep rv" href="archive.html">
+            <span class="rep__no">R5</span>
+            <h3>Archive, 2004 — today</h3>
+            <p>Every published record since the archive began.</p>
+            <span class="rep__more">Browse &#8594;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · FAQ ---------------------------------------------------------------------- -->
+    <section class="chapter faq" id="faq">
+      <div class="wrap">
+        <p class="kicker">06 — FAQ</p>
+        <h2 class="h2 rv">Frequently asked questions.</h2>
+        <p class="lede rv">What your household needs before, during and after an emergency — and what NEMA takes off your hands.</p>
+
+        <div class="faq__list">
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false"><span class="faq__no">01</span>What do I do when a flood warning is issued?<span class="pm">+</span></button>
+            <div class="faq__ans"><div>Move to higher ground immediately if you live within a floodplain, take documents and medication with you, and avoid walking or driving through moving water. Follow the guidance on the <a href="alerts.html">alerts page</a> and the <a href="prepare.html#flood">flood guide</a>.</div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false"><span class="faq__no">02</span>Is the 112 emergency line free?<span class="pm">+</span></button>
+            <div class="faq__ans"><div>Yes — 112 is free, works 24/7 nationwide and connects you to the emergency services for your area, including NEMA.</div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false"><span class="faq__no">03</span>How do I report a disaster?<span class="pm">+</span></button>
+            <div class="faq__ans"><div>Call 112, or use the <a href="report.html">report page</a>. Your report is routed to the NEMA office nearest to the incident for verification and response.</div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false"><span class="faq__no">04</span>How will I know if my area is at risk?<span class="pm">+</span></button>
+            <div class="faq__ans"><div>Check the <a href="alerts.html">active alerts</a> for verified warnings affecting your state, and sign up below to receive alerts by SMS or email the moment a threat is verified.</div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false"><span class="faq__no">05</span>What belongs in an emergency kit?<span class="pm">+</span></button>
+            <div class="faq__ans"><div>Water, a torch with spare batteries, a battery or hand-crank radio, first-aid supplies, copies of key documents, medication, and some cash — packed so you can carry it. The full checklist lives in the <a href="prepare.html">prepare guides</a>.</div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false"><span class="faq__no">06</span>Where is my nearest NEMA office?<span class="pm">+</span></button>
+            <div class="faq__ans"><div>NEMA operates through six zonal offices — Jos, Maiduguri, Kaduna, Enugu, Port Harcourt and Lagos — plus the national headquarters in Abuja. See <a href="locations.html">locations</a> for addresses and contacts.</div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false"><span class="faq__no">07</span>Can I receive warnings by SMS or email?<span class="pm">+</span></button>
+            <div class="faq__ans"><div>Yes — sign up below with your phone number or email and choose your state. Warnings are sent the moment a threat is verified. (Signup on this prototype is illustrative.)</div></div>
+          </div>
+          <div class="faq__item">
+            <button class="faq__btn" type="button" aria-expanded="false"><span class="faq__no">08</span>Where do official warnings live?<span class="pm">+</span></button>
+            <div class="faq__ans"><div>This site is a design prototype with illustrative data. For official, verified warnings always check <a href="https://nema.gov.ng/" target="_blank" rel="noopener">nema.gov.ng</a> and the 112 line.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -------------------------------------------------------------------- -->
+    <section class="chapter" id="signup">
+      <div class="wrap">
+        <div class="cta__grid">
+          <div>
+            <p class="kicker">Alerts</p>
+            <h2 class="cta__big rv">Get emergency alerts.</h2>
+            <p class="lede rv" style="margin-bottom:0">Free warnings for your state, sent the moment a threat is verified. And when it is already happening: 112, free, 24/7.</p>
+            <div class="cta__links">
+              <a class="btn-solid" href="alerts.html">View active alerts &#8594;</a>
+              <a class="ghost ghost--red" href="tel:112">Call 112</a>
+            </div>
+          </div>
+          <form class="signup" id="alert-signup">
+            <h3>Get alerts where you live</h3>
+            <p>Free SMS and email warnings for your state.</p>
+            <label for="su-contact">Phone or email</label>
+            <input id="su-contact" name="contact" type="text" placeholder="0803 000 0000 or you@example.com" required>
+            <label for="su-state">Your state</label>
+            <select id="su-state" name="state">
+              <option>All states</option>
+              <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option>
+              <option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option>
+              <option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option>
+              <option>Ekiti</option><option>Enugu</option><option>FCT</option><option>Gombe</option>
+              <option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option>
+              <option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option>
+              <option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option>
+              <option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option>
+              <option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option>
+              <option>Zamfara</option>
+            </select>
+            <button class="btn-solid" type="submit">Sign up for alerts &#8594;</button>
+            <small id="su-note">Prototype — the signup is not connected to a live feed.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer --------------------------------------------------------------------------- -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <a class="brand" href="#start" aria-label="NEMA, top">
+            <img src="assets/img/lovable/nema-logo.png" alt="" width="40" height="40">
+            <span><span class="brand__name">NEMA</span></span>
+          </a>
+          <p>Emergency management &amp; disaster risk reduction for every community in Nigeria — from the Niger Delta to the Sahel.</p>
+        </div>
+        <nav class="foot__links" aria-label="Footer">
+          <a href="alerts.html">Alerts</a>
+          <a href="news.html">Operations</a>
+          <a href="prepare.html">Preparedness</a>
+          <a href="about.html">Agency</a>
+          <a href="mailto:info@nema.gov.ng">info@nema.gov.ng</a>
+          <a href="tel:112">112</a>
+          <a href="https://nema.gov.ng/" target="_blank" rel="noopener">nema.gov.ng &#8594;</a>
+        </nav>
+      </div>
+      <div class="foot__legal">
+        <span>&copy; 2026 NEMA — prototype for design review</span>
+        <span>Official warnings: <a href="https://nema.gov.ng/" target="_blank" rel="noopener">nema.gov.ng</a> &middot; Emergency: <a href="tel:112">112</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* NEMA government skin — dropdown, drawer, scroll state, FAQ, signup */
+  (function () {
+    /* 1c. Navigation — More dropdown + mobile drawer */
+    (function () {
+      var more = document.querySelector(".nav__more");
+      var moreBtn = document.getElementById("moreBtn");
+      var nav = document.getElementById("sitenav");
+      var burger = document.getElementById("navBurger");
+
+      function closeMore() {
+        if (more) more.classList.remove("is-open");
+        if (moreBtn) moreBtn.setAttribute("aria-expanded", "false");
+      }
+      if (moreBtn && more) {
+        moreBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var open = more.classList.toggle("is-open");
+          moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        document.addEventListener("click", function (e) {
+          if (!more.contains(e.target)) closeMore();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeMore();
+        });
+        more.querySelectorAll(".nav__menu a").forEach(function (a) {
+          a.addEventListener("click", closeMore);
+        });
+      }
+
+      if (burger && nav) {
+        burger.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+          burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        });
+        document.querySelectorAll("#navDrawer a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            nav.classList.remove("is-open");
+            burger.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+    })();
+
+    /* 1d. Navigation gloss — the glass condenses once the page moves */
+    (function () {
+      var nav = document.querySelector(".nav");
+      if (!nav) return;
+      var onScroll = function () {
+        nav.classList.toggle("is-scrolled", window.scrollY > 10);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    })();
+
+    /* 1e. Hero sequence — the feed advances with the scroll
+       (scroll-driven cross-fade, progress bar, HUD counter, caption) */
+    (function () {
+      var seq = document.querySelector(".hero.seq");
+      if (!seq) return;
+      var stage = seq.querySelector(".hero__stage");
+      var frames = [];
+      seq.querySelectorAll(".hero__seq .frame").forEach(function (f) {
+        frames.push(f);
+      });
+      var bar = document.getElementById("seqBar");
+      var hud = document.getElementById("seqHud");
+      var cap = document.getElementById("newsCap");
+      var count = document.getElementById("newsCount");
+      var meta = document.getElementById("newsMeta");
+      var title = document.getElementById("newsTitle");
+      var content = seq.querySelector(".hero__content");
+
+      /* one story per frame, in frame order */
+      var FEED = [
+        { href: "news/37632.html", meta: "Operations \u00b7 06 Aug 2026",
+          title: "NEMA DG Activates National Emergency Operations Centre for 2026 Flood Response" },
+        { href: "news/37636.html", meta: "Coordination \u00b7 06 Aug 2026",
+          title: "NEMA Hosts High-Level Inter-Agency Meeting to Strengthen Early Warning, Proactive Flood Management" },
+        { href: "news/19958.html", meta: "Response \u00b7 06 Sep 2025",
+          title: "NEMA Responds to Flood in Kaduna State" },
+        { href: "news/37647.html", meta: "Feature \u00b7 Leadership",
+          title: "Driving NEMA's Shift from Reaction to Preparedness" },
+        { href: "news/19943.html", meta: "Relief \u00b7 Sep 2025",
+          title: "Relief Distribution \u00b7 Uyo, Akwa Ibom" }
+      ];
+      var N = Math.min(frames.length, FEED.length);
+      var cur = -1;
+      var idle = true;
+
+      function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+      function hudRefresh() {
+        if (!hud) return;
+        hud.textContent = idle && cur === 0
+          ? "00 / " + pad(N) + " \u00b7 START"
+          : pad(cur + 1) + " / " + pad(N) + " \u00b7 LIVE";
+      }
+
+      function set(i) {
+        i = Math.max(0, Math.min(N - 1, i));
+        if (i !== cur) {
+          cur = i;
+          frames.forEach(function (f, k) {
+            f.classList.toggle("is-on", k === i);
+          });
+          if (cap) {
+            cap.setAttribute("href", FEED[i].href);
+          }
+          if (count) count.textContent = "NEWS " + pad(i + 1) + " / " + pad(N);
+          if (meta) meta.textContent = FEED[i].meta;
+          if (title) title.textContent = FEED[i].title;
+        }
+        hudRefresh();
+      }
+
+      function onScroll() {
+        var rect = seq.getBoundingClientRect();
+        var stageH = stage ? stage.offsetHeight : window.innerHeight;
+        var total = rect.height - stageH;
+        /* measure against the section's own document offset so resting
+           exactly at page top counts as p = 0 */
+        var top = rect.top + window.scrollY;
+        var p = total > 0
+          ? Math.max(0, Math.min(1, (window.scrollY - top) / total))
+          : (rect.top < 0 ? 1 : 0);
+        if (bar) bar.style.width = (p * 100).toFixed(1) + "%";
+        /* the idle auto-feed only runs while resting at the top
+           (the hero tucks 16px under the fixed nav, so p rests at ~0.007) */
+        idle = p < 0.02;
+        set(Math.min(N - 1, Math.floor(p * N)));
+        /* feed mode — the headline yields and the caption takes the stage
+           (never both visible at once: at rest only the headline shows,
+           once the visitor scrolls only the live feed caption shows) */
+        var feed = p > 0.08;
+        if (content) content.classList.toggle("is-feed", feed);
+        if (cap) cap.classList.toggle("is-on", feed);
+      }
+
+      /* no idle auto-rotation: the feed advances only when the visitor
+         scrolls — the frames respond to touch/scroll, never on their own */
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      onScroll();
+      set(0);
+    })();
+
+    /* 1f. Presence map — office pins (hover chip + legend highlight) */
+    (function () {
+      var map = document.querySelector(".presence__map");
+      if (!map) return;
+      var tip = document.createElement("div");
+      tip.className = "map-tip";
+      map.appendChild(tip);
+
+      document.querySelectorAll(".npin").forEach(function (pin) {
+        function show() {
+          var r = pin.getBoundingClientRect();
+          var c = map.getBoundingClientRect();
+          tip.textContent = pin.getAttribute("data-label") || "";
+          tip.style.left = (r.left + r.width / 2 - c.left) + "px";
+          tip.style.top = (r.top - c.top) + "px";
+          tip.classList.add("is-on");
+        }
+        function hide() { tip.classList.remove("is-on"); }
+        pin.addEventListener("mouseenter", show);
+        pin.addEventListener("focus", show);
+        pin.addEventListener("mouseleave", hide);
+        pin.addEventListener("blur", hide);
+      });
+
+      /* legend items highlight their pin */
+      document.querySelectorAll(".nlegend__item[data-zone]").forEach(function (z) {
+        var pin = document.querySelector('.npin[data-zone="' + z.getAttribute("data-zone") + '"]');
+        if (!pin) return;
+        z.addEventListener("mouseenter", function () { pin.classList.add("is-hot"); });
+        z.addEventListener("mouseleave", function () { pin.classList.remove("is-hot"); });
+      });
+    })();
+
+    /* 2. Chapter scrollspy */
+    var links = document.querySelectorAll(".chapters a");
+    var ids = ["start", "about", "stats", "awareness", "articles", "reports", "faq"];
+    if ("IntersectionObserver" in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            links.forEach(function (a) {
+              a.classList.toggle("is-active", a.getAttribute("data-ch") === e.target.id);
+            });
+          }
+        });
+      }, { rootMargin: "-38% 0px -55% 0px" });
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) spy.observe(el);
+      });
+
+      /* 3. Reveal on scroll — Cyphra whileInView timing: fire once the
+         element is ~80px inside the viewport (margin -80px), and clear the
+         stagger delay after the entrance so hover lifts stay snappy */
+      var rv = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            rv.unobserve(e.target);
+            window.setTimeout(function () { e.target.style.transitionDelay = "0s"; }, 950);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -80px 0px" });
+      document.querySelectorAll(".rv, .a3d").forEach(function (el) { rv.observe(el); });
+    } else {
+      document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); });
+    }
+
+    /* 4. FAQ accordion */
+    document.querySelectorAll(".faq__btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var item = btn.closest(".faq__item");
+        var ans = item.querySelector(".faq__ans");
+        var open = item.classList.contains("open");
+        document.querySelectorAll(".faq__item.open").forEach(function (o) {
+          o.classList.remove("open");
+          o.querySelector(".faq__ans").style.maxHeight = null;
+          o.querySelector(".faq__btn").setAttribute("aria-expanded", "false");
+        });
+        if (!open) {
+          item.classList.add("open");
+          ans.style.maxHeight = ans.scrollHeight + "px";
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    /* 5. Signup guard */
+    var form = document.getElementById("alert-signup");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("su-note").textContent =
+        "Prototype — signup recorded locally only. Official alerts: nema.gov.ng / 112.";
+      form.querySelector("button").textContent = "Signed up (prototype) ✓";
+    });
+  })();
+  </script>
+</body>
+</html>

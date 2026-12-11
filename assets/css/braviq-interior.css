@@ -1,0 +1,821 @@
+/* ==========================================================================
+   NEMA × BRAVIQ — interior design layer.
+   Carries the homepage one-pager's design language to every body.cinema
+   page: film grain, numbered chapter kickers, ghost chapter numerals,
+   editorial section rhythm, reveal-on-scroll (with nav.js), unified card
+   hover, article polish and the BRAVIQ footer.
+
+   Loads AFTER chrome.css — the last stylesheet, so it wins the cascade.
+   ==========================================================================
+
+/* --------------------------------------------------------------------------
+   0. Film grain — the BRAVIQ texture, site-wide
+   -------------------------------------------------------------------------- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   1. Chapter numbering — "01 — " kickers + ghost numerals, via CSS counters
+   -------------------------------------------------------------------------- */
+body.cinema main {
+  counter-reset: brvch;
+}
+body.cinema main > .section {
+  counter-increment: brvch;
+}
+/* kicker: "01 — Who We Are" in the homepage's voice */
+body.cinema .section .eyebrow::before {
+  content: counter(brvch, decimal-leading-zero) " — ";
+  width: auto;
+  height: auto;
+  background: none;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--cin-green);
+}
+/* eyebrows that live inside cards keep the plain dash, not a chapter number */
+body.cinema .card .eyebrow::before,
+body.cinema .mini-card .eyebrow::before,
+body.cinema .location-card .eyebrow::before,
+body.cinema .zone-card .eyebrow::before,
+body.cinema .archive-entry .eyebrow::before,
+body.cinema .media-contact__card .eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--cin-green);
+}
+/* ghost chapter numeral — the dormant cinema.css design, now with real
+   numbers (was attr(data-chapter), which no page sets) */
+body.cinema .section-head__text::after {
+  content: counter(brvch, decimal-leading-zero);
+  -webkit-text-stroke: 1px rgba(0, 194, 110, 0.14);
+  color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. Editorial rhythm — taller chapters, hairline separators
+   -------------------------------------------------------------------------- */
+body.cinema .section:not(.section--tight) {
+  padding-block: clamp(4.25rem, 8.5vw, 7rem);
+}
+body.cinema .section--tight {
+  padding-block: clamp(2.6rem, 5vw, 4.2rem);
+}
+body.cinema .section-title {
+  font-size: clamp(2.15rem, 4.9vw, 3.6rem);
+  letter-spacing: -0.03em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+body.cinema .section-lede {
+  font-size: 1.04rem;
+}
+/* alternating bands get a whisper of depth, like the homepage bg-2 chapters */
+body.cinema .section--alt {
+  background:
+    radial-gradient(90% 120% at 85% -20%, rgba(0, 135, 81, 0.07) 0%, transparent 60%),
+    var(--cin-bg-2);
+}
+
+/* --------------------------------------------------------------------------
+   3. Page hero — editorial title band
+   -------------------------------------------------------------------------- */
+body.cinema .page-hero {
+  padding-block: clamp(3.2rem, 6.5vw, 5.2rem);
+}
+body.cinema .page-hero h1,
+body.cinema .page-head h1 {
+  font-size: clamp(2.35rem, 5.6vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+body.cinema .page-hero > .container > p {
+  max-width: 58ch;
+  font-size: 1.04rem;
+}
+/* breadcrumbs — mono, green separators */
+body.cinema .breadcrumbs {
+  font-family: var(--cin-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.cinema .breadcrumbs a {
+  color: var(--cin-faint);
+}
+body.cinema .breadcrumbs a:hover {
+  color: var(--cin-green);
+}
+body.cinema .breadcrumbs li + li::before {
+  content: "\2192";
+  color: var(--cin-green);
+  margin: 0 0.6rem;
+}
+body.cinema .breadcrumbs [aria-current] {
+  color: var(--cin-muted);
+}
+/* article meta row — the hero HUD's mono voice */
+body.cinema .article-meta {
+  font-family: var(--cin-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cin-faint);
+}
+body.cinema .article-meta .icon {
+  color: var(--cin-green);
+}
+
+/* --------------------------------------------------------------------------
+   4. Reveal on scroll — driven by nav.js (html.brv only, no-JS safe)
+   -------------------------------------------------------------------------- */
+html.brv .brv-rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1)),
+              transform 0.7s var(--ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+  will-change: opacity, transform;
+}
+html.brv .brv-rv.brv-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.brv .brv-rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Cards — one hover language everywhere (lift + green hairline)
+   -------------------------------------------------------------------------- */
+body.cinema .card,
+body.cinema .mini-card,
+body.cinema .zone-card,
+body.cinema .location-card,
+body.cinema .person-card,
+body.cinema .plugin-card,
+body.cinema .archive-entry,
+body.cinema .resource,
+body.cinema .alert-card,
+body.cinema .alert-item,
+body.cinema .aside-card,
+body.cinema .related-item,
+body.cinema .news-item,
+body.cinema .guide-card {
+  border-radius: 2px;
+  transition: border-color 0.25s var(--cin-ease),
+              background-color 0.25s var(--cin-ease),
+              transform 0.25s var(--cin-ease),
+              box-shadow 0.25s var(--cin-ease);
+}
+body.cinema .mini-card,
+body.cinema .zone-card,
+body.cinema .location-card,
+body.cinema .person-card,
+body.cinema .plugin-card,
+body.cinema .archive-entry,
+body.cinema .resource,
+body.cinema .alert-card,
+body.cinema .alert-item,
+body.cinema .aside-card,
+body.cinema .news-item,
+body.cinema .guide-card {
+  border: 1px solid var(--cin-border);
+  background: var(--cin-surface);
+}
+body.cinema .card:hover,
+body.cinema .mini-card:hover,
+body.cinema .zone-card:hover,
+body.cinema .location-card:hover,
+body.cinema .person-card:hover,
+body.cinema .plugin-card:hover,
+body.cinema .archive-entry:hover,
+body.cinema .resource:hover,
+body.cinema .alert-card:hover,
+body.cinema .news-item:hover,
+body.cinema .guide-card:hover {
+  border-color: rgba(0, 121, 78, 0.55);
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 14px 34px rgba(17, 21, 15, 0.14);
+}
+/* portraits and card imagery sit slightly back, like the homepage ops grid */
+body.cinema .person-card__media img,
+body.cinema .archive-entry__media img,
+body.cinema .news-item__thumb img,
+body.cinema .guide-card__art img {
+  filter: saturate(0.9) brightness(1);
+  transition: filter 0.35s var(--cin-ease), transform 0.5s var(--cin-ease);
+}
+body.cinema .person-card:hover .person-card__media img,
+body.cinema .archive-entry:hover .archive-entry__media img,
+body.cinema .news-item:hover .news-item__thumb img,
+body.cinema .guide-card:hover .guide-card__art img {
+  filter: saturate(1) brightness(1);
+  transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   6. Article pages — figures, prose, share, pager
+   -------------------------------------------------------------------------- */
+body.cinema .article-figure {
+  border: 1px solid var(--cin-border);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--cin-surface);
+}
+body.cinema .article-figure img {
+  filter: saturate(0.88);
+}
+body.cinema .article-figure figcaption {
+  font-family: var(--cin-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cin-faint);
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--cin-border);
+}
+body.cinema .prose a {
+  color: var(--cin-green);
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 121, 78, 0.45);
+  text-underline-offset: 3px;
+}
+body.cinema .prose a:hover {
+  color: var(--cin-green-deep);
+  text-decoration-color: var(--cin-green);
+}
+body.cinema .prose blockquote {
+  border-left: 2px solid var(--cin-green);
+  margin-inline: 0;
+  padding: 0.4rem 0 0.4rem 1.4rem;
+  color: var(--cin-muted);
+}
+body.cinema .article-source {
+  border-radius: 2px;
+}
+/* share buttons — mono chips */
+body.cinema .share-row .btn,
+body.cinema .share-row button {
+  font-family: var(--cin-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  background: transparent;
+  border: 1px solid var(--cin-border-strong);
+  color: var(--cin-muted);
+}
+body.cinema .share-row .btn:hover,
+body.cinema .share-row button:hover {
+  border-color: var(--cin-green);
+  color: var(--cin-green);
+  background: var(--cin-green-dim);
+}
+/* prev / next pager — ghost panels */
+body.cinema .article-pager__link {
+  border: 1px solid var(--cin-border);
+  border-radius: 2px;
+  background: var(--cin-surface);
+  transition: border-color 0.25s var(--cin-ease), transform 0.25s var(--cin-ease);
+}
+body.cinema .article-pager__link:hover {
+  border-color: rgba(0, 121, 78, 0.55);
+  transform: translateY(-3px);
+}
+/* related reading rows */
+body.cinema .related-item {
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+body.cinema .related-item:hover {
+  border-color: var(--cin-border);
+  background: var(--cin-surface-2);
+}
+
+/* --------------------------------------------------------------------------
+   7. Accordion — the homepage FAQ voice (hairlines + green open state)
+   -------------------------------------------------------------------------- */
+body.cinema .accordion__item {
+  border-bottom: 1px solid var(--cin-border);
+}
+body.cinema .accordion__trigger {
+  color: var(--cin-text);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+body.cinema .accordion__trigger:hover {
+  color: var(--cin-green);
+}
+body.cinema .accordion__trigger[aria-expanded="true"] {
+  color: var(--cin-green);
+}
+
+/* --------------------------------------------------------------------------
+   8. Tables — mono headers, hairline rows
+   -------------------------------------------------------------------------- */
+body.cinema table {
+  border: 1px solid var(--cin-border);
+}
+body.cinema thead th {
+  font-family: var(--cin-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cin-faint);
+  border-bottom: 1px solid var(--cin-border-strong);
+}
+body.cinema tbody tr {
+  border-bottom: 1px solid var(--cin-border);
+}
+body.cinema tbody tr:hover {
+  background: var(--cin-surface);
+}
+
+/* --------------------------------------------------------------------------
+   9. Ticker — HUD strip polish (kept as a dark editorial accent band)
+   -------------------------------------------------------------------------- */
+body.cinema .ticker {
+  background: #0d0f0c;
+  border-bottom: 1px solid rgba(0, 194, 110, 0.16);
+}
+body.cinema .ticker__label { color: #ff5a4e; }
+body.cinema .ticker__item { color: #8f9a90; border-left-color: rgba(255, 255, 255, 0.14); }
+body.cinema .ticker__item strong { color: #f1f4f0; }
+
+/* --------------------------------------------------------------------------
+   10. Footer — BRAVIQ closing furniture (light)
+   -------------------------------------------------------------------------- */
+body.cinema .site-footer {
+  background: var(--cin-bg-2);
+}
+/* the base styles carry pale-on-dark footer text; re-ink for the white theme */
+body.cinema .site-footer,
+body.cinema .site-footer p,
+body.cinema .footer-brand p { color: var(--cin-muted); }
+body.cinema .site-footer a,
+body.cinema .footer-col a,
+body.cinema .footer-col ul a { color: var(--cin-muted); }
+body.cinema .site-footer a:hover,
+body.cinema .footer-col a:hover { color: var(--cin-green); }
+body.cinema .site-footer h2,
+body.cinema .site-footer h3,
+body.cinema .footer-heading,
+body.cinema .footer-title { color: var(--cin-text); }
+body.cinema .footer-brand .brand__name { color: var(--cin-text); }
+body.cinema .footer-brand .brand__sub { color: var(--cin-faint); }
+body.cinema .footer-contact svg { color: var(--cin-green); }
+body.cinema .footer-bottom,
+body.cinema .footer-legal { color: var(--cin-faint); }
+body.cinema .footer-grid,
+body.cinema .footer-col + .footer-col { border-color: var(--cin-border); }
+body.cinema .footer-hotline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--cin-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(180deg, #ff7a6e 0%, #ff4438 48%, #d92c22 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.65rem 1.15rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 4px 20px rgba(255, 68, 56, 0.4);
+  transition: transform 0.25s var(--cin-ease), box-shadow 0.25s var(--cin-ease);
+}
+body.cinema .footer-hotline:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 8px 30px rgba(255, 68, 56, 0.55);
+}
+body.cinema .social-links a {
+  border: 1px solid var(--cin-border);
+  background: var(--cin-surface);
+  color: var(--cin-muted);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+body.cinema .social-links a:hover {
+  color: var(--cin-green);
+  border-color: rgba(0, 121, 78, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 14px rgba(0, 121, 78, 0.18);
+  transform: translateY(-2px);
+}
+body.cinema .footer-col a {
+  font-size: 0.86rem;
+}
+body.cinema .footer-bottom,
+body.cinema .footer-legal {
+  border-top: 1px solid var(--cin-border);
+}
+
+/* --------------------------------------------------------------------------
+   11. Back to top — glass disc
+   -------------------------------------------------------------------------- */
+body.cinema .back-to-top {
+  border: 1px solid var(--cin-border-strong);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 248, 245, 0.92) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--cin-muted);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 26px rgba(17, 21, 15, 0.16);
+  transition: color 0.2s, border-color 0.2s, transform 0.25s var(--cin-ease);
+}
+body.cinema .back-to-top:hover {
+  color: var(--cin-green);
+  border-color: rgba(0, 121, 78, 0.5);
+  transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   12. Restored components — classes orphaned by earlier theme swaps
+   -------------------------------------------------------------------------- */
+/* card grids */
+body.cinema .location-grid,
+body.cinema .person-grid,
+body.cinema .unit-grid,
+body.cinema .resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+body.cinema .media-story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+body.cinema .archive-timeline {
+  display: grid;
+  gap: 1rem;
+}
+
+/* section action rows */
+body.cinema .section-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+/* location cards */
+body.cinema .location-card {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+body.cinema .location-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+body.cinema .location-card__head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+body.cinema .location-card__city {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+  color: var(--cin-text);
+  line-height: 1.3;
+}
+body.cinema .location-card__address,
+body.cinema .location-card__person {
+  margin: 0;
+  color: var(--cin-muted);
+  font-size: 0.88rem;
+}
+body.cinema .location-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--cin-border);
+}
+body.cinema .location-card__actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--cin-font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--cin-muted);
+}
+body.cinema .location-card__actions a:hover {
+  color: var(--cin-green);
+}
+body.cinema .location-card__actions .icon {
+  color: var(--cin-green);
+}
+
+/* state chips — the homepage chip language */
+body.cinema .state-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0.2rem;
+}
+body.cinema .state-chips span {
+  font-family: var(--cin-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cin-muted);
+  border: 1px solid var(--cin-border-strong);
+  border-radius: 2px;
+  padding: 0.28rem 0.55rem;
+  background: var(--cin-bg-2);
+}
+body.cinema .location-card:hover .state-chips span {
+  border-color: rgba(0, 121, 78, 0.4);
+  color: var(--cin-green);
+}
+
+/* person cards */
+body.cinema .person-card__body {
+  padding: 1.1rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* media story cards — the homepage operations-card language */
+body.cinema .media-story {
+  display: flex;
+  flex-direction: column;
+}
+body.cinema .media-story__media {
+  display: block;
+  overflow: hidden;
+  border-bottom: 1px solid var(--cin-border);
+}
+body.cinema .media-story__media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: saturate(0.9) brightness(1);
+  transition: filter 0.35s var(--cin-ease), transform 0.5s var(--cin-ease);
+}
+body.cinema .media-story:hover .media-story__media img {
+  filter: saturate(1) brightness(1);
+  transform: scale(1.04);
+}
+body.cinema .media-story__body {
+  padding: 1.15rem 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+body.cinema .media-story__date {
+  font-family: var(--cin-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cin-green);
+}
+body.cinema .media-story__more {
+  font-family: var(--cin-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cin-green);
+  margin-top: 0.45rem;
+}
+
+/* page stats strip */
+body.cinema .page-stats {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.6rem;
+}
+body.cinema .page-stats li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  color: var(--cin-muted);
+  font-size: 0.9rem;
+}
+body.cinema .page-stats strong {
+  font-family: var(--cin-font-mono);
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cin-text);
+}
+
+/* media archive banner */
+body.cinema .media-archive {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.6rem 1.8rem;
+  flex-wrap: wrap;
+}
+body.cinema .media-archive__text {
+  max-width: 56ch;
+}
+body.cinema .media-archive__text h2 {
+  margin: 0 0 0.5rem;
+}
+body.cinema .media-archive__text p {
+  margin: 0;
+  color: var(--cin-muted);
+}
+body.cinema .media-contact__list {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  color: var(--cin-muted);
+  font-size: 0.92rem;
+}
+
+/* resource cards (media page) */
+body.cinema .resource-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.15rem 1.25rem;
+}
+body.cinema .resource-card > .icon {
+  color: var(--cin-green);
+  flex: none;
+  margin-top: 0.15rem;
+}
+body.cinema .resource-card strong {
+  color: var(--cin-text);
+}
+body.cinema .resource-card span span {
+  display: block;
+  color: var(--cin-muted);
+  font-size: 0.88rem;
+  margin-top: 0.15rem;
+}
+
+/* map toolbar, filters, legend */
+body.cinema .map-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.1rem;
+}
+body.cinema .map-filters,
+body.cinema .map-basemap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+body.cinema .map-basemap__label {
+  font-family: var(--cin-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cin-faint);
+  margin-right: 0.2rem;
+}
+body.cinema .map-toolbar__hint {
+  margin: 0;
+  font-family: var(--cin-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cin-faint);
+}
+body.cinema .map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(220px, 0.9fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  body.cinema .map-layout { grid-template-columns: 1fr; }
+}
+body.cinema .map-filter__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  background: var(--cin-muted);
+}
+body.cinema .map-filter__dot--zonal { background: var(--cin-green); }
+body.cinema .map-filter__dot--operations { background: var(--cin-amber); }
+body.cinema .map-note {
+  color: var(--cin-faint);
+  font-size: 0.85rem;
+}
+/* Google Maps embed — dependency-free office map */
+body.cinema .map-frame--embed {
+  overflow: hidden;
+  border: 1px solid var(--cin-border);
+  border-radius: var(--radius-md, 10px);
+  background: #eef1ec;
+}
+body.cinema .map-frame--embed iframe {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 52vw, 560px);
+  border: 0;
+}
+
+/* archive timeline entries */
+body.cinema .archive-entry {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 1.3rem;
+  align-items: start;
+  padding: 1.25rem;
+}
+body.cinema .archive-entry__media {
+  border: 1px solid var(--cin-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+body.cinema .archive-entry__media img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+body.cinema .archive-current {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+  border: 1px solid rgba(0, 121, 78, 0.4);
+  border-radius: 2px;
+  background: var(--cin-green-dim);
+  padding: 1.25rem 1.4rem;
+}
+body.cinema .archive-current h3 {
+  margin: 0 0 0.35rem;
+}
+body.cinema .archive-current p {
+  margin: 0;
+  color: var(--cin-muted);
+}
+@media (max-width: 640px) {
+  body.cinema .archive-entry {
+    grid-template-columns: 84px 1fr;
+    gap: 0.9rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Focus + scrollbar — the last mile
+   -------------------------------------------------------------------------- */
+body.cinema :focus-visible {
+  outline: 2px solid var(--cin-green);
+  outline-offset: 3px;
+}
+body.cinema::-webkit-scrollbar {
+  width: 10px;
+}
+body.cinema::-webkit-scrollbar-track {
+  background: var(--cin-bg);
+}
+body.cinema::-webkit-scrollbar-thumb {
+  background: var(--cin-border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--cin-bg);
+}
+body.cinema::-webkit-scrollbar-thumb:hover {
+  background: var(--cin-green-deep);
+}

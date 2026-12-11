@@ -1,0 +1,87 @@
+/* ==========================================================================
+   NEMA — SITE-WIDE TYPE AUTHORITY · Montserrat + IBM Plex Mono
+   Professional, mature type system applied to the whole site.
+
+   This file must be the LAST stylesheet on every page. It overrides every
+   earlier font token (braviq.css, refresh.css, cinema.css, paper.css,
+   cyphra.css) at equal specificity through cascade order:
+
+     · Montserrat (variable, wght 100-900) — display + headings + body
+     · IBM Plex Mono — HUD micro-labels, timestamps, data chips
+
+   Legacy families (Inter / Space Grotesk) remain as fallbacks only.
+   ========================================================================== */
+
+/* ---- 0. Self-hosted Montserrat (variable wght 100-900, latin) ------------ */
+@font-face {
+  font-family: "Montserrat"; font-style: normal; font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/montserrat-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Montserrat"; font-style: italic; font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/montserrat-italic-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2");
+}
+
+/* ---- 1. Token overrides — every naming system used on the site -----------
+   :root  → wins over braviq.css / refresh.css / paper.css :root tokens
+            (same specificity, later in cascade).
+   body   → plain safety net for pages without token usage.
+-------------------------------------------------------------------------- */
+:root,
+body {
+  --font: "Montserrat", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+  --font-display: "Montserrat", "Inter", system-ui, sans-serif;
+  --display: var(--font-display);
+}
+
+/* ---- 2. Body-class scoped tokens ----------------------------------------
+   cinema.css (body.cinema) and cyphra.css (body.cyphra) define their own
+   tokens at 0-1-1 specificity; these selectors match it and win by order.
+-------------------------------------------------------------------------- */
+body.cinema,
+body.cyphra {
+  --font: "Montserrat", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+  --font-display: "Montserrat", "Inter", system-ui, sans-serif;
+  --display: var(--font-display);
+  --cin-font-display: "Montserrat", "Inter", system-ui, sans-serif;
+  --cin-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+/* ---- 3. Base font-family — every page gets Montserrat --------------------
+   cinema.css hardcodes Inter on body.cinema; equal specificity + later
+   order wins here. cyphra.css line "font-family: var(--font)" already
+   resolves to Montserrat via the token override above.
+-------------------------------------------------------------------------- */
+body,
+body.cinema,
+body.cyphra {
+  font-family: var(--font);
+}
+
+/* ---- 4. Reduced motion note: no animations introduced by this file -------
+   It only re-assigns font stacks; all transition/animation rules of the
+   underlying layers keep working unchanged. */

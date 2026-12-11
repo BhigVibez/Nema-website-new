@@ -1,0 +1,442 @@
+/* ==========================================================================
+   NEMA × BRAVIQ — glossy chrome (header + component polish) for all pages.
+   Self-contained: defines its own tokens, loads AFTER cinema.css.
+   Extracted from the homepage braviq.css nav + gloss treatment for the
+   interior (body.cinema) pages.
+   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #fafbfa;
+  --border: #e4e8e2;
+  --border-2: #ccd4cc;
+  --text: #11150f;
+  --muted: #565f58;
+  --faint: #8a938b;
+  --green: #00794e;
+  --green-deep: #005c3a;
+  --green-dim: rgba(0, 121, 78, 0.08);
+  --red: #d92c22;
+  --red-dim: rgba(217, 44, 34, 0.07);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --pad: clamp(1.2rem, 4vw, 3.5rem);
+}
+/* the sticky glass bar needs room for anchor jumps */
+html { scroll-padding-top: calc(var(--nav-h) + var(--nav-gap) + 1.5rem); }
+
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--green-deep); color: #fff; padding: 0.6rem 1rem;
+  font-family: var(--mono); z-index: 200;
+}
+.skip:focus { left: 0; }
+
+/* --------------------------------------------------------------------------
+   Floating pill navigation — the braviq.ch header, recreated for NEMA.
+   A light translucent capsule floats over the page: brand left,
+   links centre, social discs and the red Call 112 capsule right.
+   -------------------------------------------------------------------------- */
+:root {
+  --nav-h: clamp(58px, 5.4vw, 78px);
+  --nav-gap: clamp(10px, 1.1vw, 16px);
+  --nav-inset: clamp(10px, 1.1vw, 18px);
+  --pill-bg: rgba(255, 255, 255, 0.62);
+  --pill-bg-solid: rgba(255, 255, 255, 0.84);
+  --pill-line: rgba(20, 26, 20, 0.12);
+  --pill-ink: #101214;
+  --pill-muted: #3d4247;
+  --pill-faint: #6a6f75;
+  --blue: #0085ce;
+  --blue-deep: #1b5ccb;
+  --blue-ink: #0b6ea8;
+}
+
+/* nothing inside the pill or drawer carries an underline */
+.nav a, .nav__drawer a { text-decoration: none; }
+.nav a:hover, .nav__drawer a:hover { text-decoration: none; }
+
+.nav {
+  position: sticky; top: var(--nav-gap); z-index: 100;
+  margin: var(--nav-gap) var(--nav-inset) 0;
+}
+/* the pill itself */
+.nav > .wrap {
+  position: relative;
+  display: flex; align-items: center;
+  gap: clamp(0.7rem, 1.2vw, 1.2rem);
+  min-height: var(--nav-h);
+  max-width: none; margin-inline: 0;
+  padding-inline: clamp(0.65rem, 1vw, 0.95rem);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.17) 0%,
+      rgba(255, 255, 255, 0.05) 26%,
+      rgba(255, 255, 255, 0) 55%),
+    var(--pill-bg);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--pill-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.04),
+    0 10px 28px rgba(17, 24, 15, 0.14),
+    0 2px 8px rgba(17, 24, 15, 0.08);
+  transition: background 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+/* scrolled — the glass condenses */
+.nav.is-scrolled > .wrap {
+  background:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.19) 0%,
+      rgba(255, 255, 255, 0.05) 26%,
+      rgba(255, 255, 255, 0) 55%),
+    var(--pill-bg-solid);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.70),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+    0 14px 34px rgba(17, 24, 15, 0.18),
+    0 3px 10px rgba(17, 24, 15, 0.10);
+}
+.nav :focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+
+/* brand — the NEMA NIGERIA lockup, braviq "BRAVIQ STUDIO" style */
+.nav .brand { position: relative; display: flex; align-items: center; gap: 0.65rem; }
+.nav .brand img {
+  width: clamp(36px, 3vw, 42px); height: clamp(36px, 3vw, 42px);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(17, 24, 15, 0.10), 0 3px 10px rgba(17, 24, 15, 0.14);
+}
+.nav .brand__name {
+  font-family: "Montserrat", "Inter", system-ui, sans-serif;
+  font-weight: 700; letter-spacing: 0.22em; font-size: 1.04rem;
+  color: var(--pill-ink);
+}
+.nav .brand__sub {
+  font-family: "Montserrat", "Inter", system-ui, sans-serif;
+  font-weight: 400; letter-spacing: 0.22em; font-size: 1.02rem;
+  text-transform: uppercase; color: #26292d; margin-left: 0.55rem;
+}
+
+/* links — flat text, centred between brand and right cluster */
+.nav__links {
+  display: flex; align-items: center;
+  gap: clamp(0.85rem, 1.6vw, 1.7rem);
+  margin-inline: auto;
+}
+.nav__links > a {
+  font-size: 1rem; font-weight: 500; color: var(--pill-muted);
+  padding: 0.35rem 0.05rem;
+  transition: color 0.2s;
+}
+.nav__links > a:hover { color: #0d0f11; }
+.nav__links > a[aria-current="page"] { color: #0b0d0e; font-weight: 600; }
+
+/* More dropdown — light glass panel */
+.nav__more { position: relative; display: inline-flex; }
+.nav__morebtn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: none; border: 0; cursor: pointer; font: inherit;
+  font-size: 1rem; font-weight: 500; color: var(--pill-muted);
+  padding: 0.35rem 0.05rem;
+  transition: color 0.2s;
+}
+.nav__morebtn:hover, .nav__more.is-open .nav__morebtn { color: #0d0f11; }
+.nav__chev { font-size: 0.7rem; line-height: 1; transform: translateY(-1px); transition: transform 0.25s var(--ease); }
+.nav__more.is-open .nav__chev { transform: translateY(-1px) rotate(180deg); }
+.nav__menu {
+  position: absolute; top: calc(100% + 0.75rem); right: 0;
+  min-width: 302px; padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(17, 24, 15, 0.08);
+  border-radius: 16px;
+  display: grid; gap: 2px;
+  opacity: 0; visibility: hidden;
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), visibility 0.22s;
+  z-index: 120;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.80),
+    0 24px 60px rgba(17, 24, 15, 0.20),
+    0 0 0 1px rgba(17, 24, 15, 0.05);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  overflow: hidden;
+}
+.nav__menu::before {
+  content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 133, 206, 0.75) 50%, transparent);
+  pointer-events: none;
+}
+.nav__more.is-open .nav__menu {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.nav__menu a {
+  display: flex; flex-direction: column; gap: 0.15rem;
+  padding: 0.55rem 0.8rem; border-radius: 10px;
+  font-size: 0.86rem; color: #14161a; box-shadow: none;
+  transition: background 0.18s var(--ease);
+}
+.nav__menu a:hover { background: rgba(0, 133, 206, 0.10); }
+.nav__menu em {
+  font-style: normal; font-family: var(--mono); font-size: 0.6rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: #70757c;
+}
+.nav__menu a[aria-current="page"] span { color: var(--blue-ink); font-weight: 600; }
+
+/* right cluster — social discs + the blue capsule */
+.nav__end {
+  display: flex; align-items: center;
+  gap: clamp(0.6rem, 1vw, 1rem);
+  padding-right: clamp(0.15rem, 0.4vw, 0.35rem);
+}
+.nav__socials { display: flex; align-items: center; gap: 0.62rem; }
+.nav__socials a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: clamp(36px, 2.9vw, 42px); height: clamp(36px, 2.9vw, 42px);
+  border-radius: 50%;
+  background: #fff; color: var(--pill-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), color 0.2s;
+}
+.nav__socials a:hover {
+  transform: translateY(-2px); color: var(--blue-ink);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 #fff;
+}
+.nav__socials svg { width: 43%; height: 43%; }
+.nav__socials a:first-child svg,
+.nav__drawersocials a:first-child svg { width: 49%; height: 49%; }
+
+/* Call 112 — red gradient capsule with the up-right arrow disc */
+.nav__cta {
+  font-family: "Montserrat", "Inter", system-ui, sans-serif; font-weight: 600;
+  font-size: 0.95rem; letter-spacing: 0.01em;
+  border-radius: 999px; white-space: nowrap;
+  transition: transform 0.2s var(--ease), box-shadow 0.25s var(--ease), background 0.25s var(--ease);
+}
+.nav__cta--call {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  min-height: clamp(40px, 3.3vw, 48px);
+  padding: 0.3rem 0.35rem 0.3rem 1.15rem;
+  color: #fff;
+  background: linear-gradient(90deg, #b3221a 0%, #d92c22 45%, #ff5a45 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 18px rgba(217, 44, 34, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.nav__ctaarrow {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: clamp(28px, 2.3vw, 34px); height: clamp(28px, 2.3vw, 34px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.nav__ctaarrow svg { width: 46%; height: 46%; }
+.nav__cta--call:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(90deg, #c62a1f 0%, #ef3a2b 45%, #ff7261 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 10px 26px rgba(239, 58, 43, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* burger — a white disc like the socials */
+.nav__burger {
+  display: none;
+  width: 42px; height: 42px; padding: 0;
+  background: #fff; border: 0; border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+}
+.nav__burgerbar {
+  display: block; width: 17px; height: 2px; border-radius: 2px;
+  background: var(--pill-ink);
+  transition: transform 0.25s var(--ease), opacity 0.2s;
+}
+.nav__burger[aria-expanded="true"] .nav__burgerbar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger[aria-expanded="true"] .nav__burgerbar:nth-child(2) { opacity: 0; }
+.nav__burger[aria-expanded="true"] .nav__burgerbar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* mobile drawer — a light glass sheet floating below the pill */
+.nav__drawer {
+  display: none; max-height: 0; overflow: hidden;
+  margin: 8px 6px 0;
+  border-radius: 22px;
+  background: rgba(240, 241, 243, 0.97);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 18px 44px rgba(0, 0, 0, 0.38);
+  transition: max-height 0.35s var(--ease);
+}
+.nav__drawer nav {
+  display: grid; gap: 2px; padding: 0.9rem clamp(1rem, 3vw, 1.6rem) 0.6rem;
+}
+.nav__drawer a {
+  padding: 0.62rem 0.6rem; font-size: 0.95rem; color: #14161a;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 10px;
+  transition: color 0.2s, padding-left 0.2s, background 0.22s var(--ease);
+}
+.nav__drawer a:hover { color: #000; padding-left: 0.9rem; background: rgba(0, 0, 0, 0.05); }
+.nav__drawersocials { display: flex; gap: 0.65rem; padding: 0.3rem clamp(1rem, 3vw, 1.6rem) 0.9rem; }
+.nav__drawersocials a {
+  width: 42px; height: 42px; border-radius: 50%; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; color: var(--pill-ink);
+  border-bottom: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.nav__drawersocials a:hover { padding-left: 0; background: #fff; color: var(--blue-ink); }
+.nav__drawersocials svg { width: 18px; height: 18px; }
+.nav__drawercta {
+  margin: 0.1rem clamp(1rem, 3vw, 1.6rem) 1rem; padding: 0.85rem !important;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  text-align: center; font-weight: 600 !important; font-size: 0.95rem !important;
+  color: #fff !important;
+  background: linear-gradient(90deg, #b3221a 0%, #d92c22 45%, #ff5a45 100%) !important;
+  border-radius: 999px !important;
+  border-bottom: 0 !important;
+  box-shadow: 0 6px 18px rgba(217, 44, 34, 0.42);
+}
+.nav__drawercta:hover { padding-left: 0 !important; color: #fff !important; }
+
+/* responsive steps */
+@media (max-width: 1280px) {
+  .nav__links { gap: 1rem; }
+  .nav__links > a, .nav__morebtn { font-size: 0.9rem; }
+  .nav__socials { gap: 0.5rem; }
+  .nav__socials a { width: 38px; height: 38px; }
+}
+@media (max-width: 1120px) {
+  .nav__socials { display: none; }
+}
+@media (max-width: 1000px) {
+  .nav__links { display: none; }
+  .nav__end { margin-left: auto; }
+  .nav__burger { display: inline-flex; }
+  .nav__drawer { display: block; }
+  .nav.is-open .nav__drawer {
+    display: flex; flex-direction: column;
+    max-height: calc(100svh - var(--nav-h) - 2 * var(--nav-gap) - 1.2rem);
+    overflow-y: auto;
+  }
+}
+@media (max-width: 560px) {
+  .nav .brand__sub { display: none; }
+  .nav .brand__name { font-size: 0.95rem; letter-spacing: 0.18em; }
+  .nav .brand img { width: 34px; height: 34px; }
+  .nav__cta--call { min-height: 42px; padding-left: 0.95rem; }
+  .nav__ctaarrow { width: 28px; height: 28px; }
+}
+
+
+
+/* the interior footer brand keeps the stacked mono lockup it had */
+body.cinema footer .brand { display: flex; align-items: center; gap: 0.8rem; }
+body.cinema footer .brand__logo,
+body.cinema footer .brand img {
+  width: 40px; height: 40px; border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 0 18px rgba(0, 194, 110, 0.28),
+    0 4px 12px rgba(0, 0, 0, 0.55);
+}
+body.cinema footer .brand__name {
+  font-family: var(--mono); font-weight: 700;
+  letter-spacing: 0.34em; font-size: 1.05rem; color: var(--text);
+}
+body.cinema footer .brand__sub {
+  font-family: var(--mono); font-size: 0.56rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint);
+}
+
+/* guard: cinema.css global link colours must not repaint the pill */
+body.cinema .nav__links > a,
+body.cinema .nav__morebtn { color: var(--pill-muted); }
+body.cinema .nav__links > a:hover,
+body.cinema .nav__morebtn:hover,
+body.cinema .nav__more.is-open .nav__morebtn { color: #0d0f11; }
+body.cinema .nav__links > a[aria-current="page"] { color: #0b0d0e; }
+body.cinema .nav__menu a { color: #14161a !important; box-shadow: none !important; }
+body.cinema .nav__menu a:hover { background: rgba(0, 133, 206, 0.10); }
+body.cinema .nav__drawer a { color: #14161a; }
+body.cinema .nav__drawer a:hover { color: #000; }
+body.cinema .nav__socials a,
+body.cinema .nav__drawersocials a { background: #fff; color: var(--pill-ink); }
+body.cinema .nav__socials a:hover,
+body.cinema .nav__drawersocials a:hover { background: #fff; color: var(--blue-ink); }
+body.cinema .nav__cta--call,
+body.cinema .nav__cta--call:hover { color: #fff; }
+body.cinema .nav__drawercta,
+body.cinema .nav__drawercta:hover { color: #fff !important; }
+body.cinema .nav .brand__name { color: var(--pill-ink); }
+body.cinema .nav .brand__sub { color: #26292d; }
+
+/* --------------------------------------------------------------------------
+   Interior gloss pass — the same polished-glass language applied to
+   body.cinema components. Additive only: backgrounds, borders, shadows.
+   -------------------------------------------------------------------------- */
+/* page title band becomes a dark glass panel with a specular top edge */
+body.cinema .page-hero {
+  background:
+    linear-gradient(180deg, rgba(30, 34, 30, 0.66) 0%, rgba(14, 17, 14, 0.55) 46%, rgba(7, 9, 7, 0.72) 100%),
+    radial-gradient(110% 90% at 12% -40%, rgba(0, 135, 81, 0.16) 0%, rgba(0, 135, 81, 0) 55%),
+    var(--cin-bg-2, #0c0f0c);
+  border-bottom: 1px solid rgba(0, 194, 110, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+/* primary button — glossy green capsule */
+body.cinema .btn--primary {
+  background: linear-gradient(180deg, #009a5e 0%, #00794e 48%, #005c3a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 4px 18px rgba(0, 121, 78, 0.32);
+}
+body.cinema .btn--primary:hover {
+  background: linear-gradient(180deg, #00ad69 0%, #008a59 48%, #006845 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+    0 6px 26px rgba(0, 121, 78, 0.45);
+}
+/* danger button — glossy red capsule (Call 112 family) */
+body.cinema .btn--danger {
+  background: linear-gradient(180deg, #ff7a6e 0%, #ff4438 48%, #d92c22 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 4px 20px rgba(255, 68, 56, 0.36);
+}
+body.cinema .btn--danger:hover {
+  background: linear-gradient(180deg, #ff8d82 0%, #ff5045 48%, #e33730 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 8px 30px rgba(255, 68, 56, 0.52);
+}
+/* cards — glass lift on hover, faint specular top edge at rest */
+body.cinema .card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+body.cinema .card:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 14px 34px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(0, 194, 110, 0.22);
+}
+/* current section marker inside the More menu (interior pages) */
+.nav__menu a[aria-current="page"] span { color: var(--blue-ink); }
+

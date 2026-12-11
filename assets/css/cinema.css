@@ -1,0 +1,1145 @@
+/* ---- Self-hosted type system (3 families only) ------------------------
+   Space Grotesk = display/headings · Inter = body · IBM Plex Mono = HUD
+-------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 500;
+  font-display: swap; src: url("../fonts/space-grotesk-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk"; font-style: normal; font-weight: 700;
+  font-display: swap; src: url("../fonts/space-grotesk-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url("../fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 500;
+  font-display: swap; src: url("../fonts/inter-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 600;
+  font-display: swap; src: url("../fonts/inter-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 700;
+  font-display: swap; src: url("../fonts/inter-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400;
+  font-display: swap; src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600;
+  font-display: swap; src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2");
+}
+/* ==========================================================================
+   NEMA · CINEMA THEME — BRAVIQ-inspired editorial skin, white edition.
+   Layered on top of refresh.css + expansion.css. Activated by <body class="cinema">.
+   Palette: white base · NEMA green brand · alert red for live/emergency.
+   The heroes (.hero / .page-hero / .page-head) keep the dark ops-monitor
+   palette via a scoped token block below.
+   All rules scoped to body.cinema so the layer always wins.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Design tokens
+   -------------------------------------------------------------------------- */
+body.cinema {
+  --cin-bg: #ffffff;
+  --cin-bg-2: #f6f8f5;
+  --cin-surface: #ffffff;
+  --cin-surface-2: #f4f7f4;
+  --cin-border: #e4e8e2;
+  --cin-border-strong: #ccd4cc;
+  --cin-text: #11150f;
+  --cin-muted: #565f58;
+  --cin-faint: #8a938b;
+
+  --cin-green: #00794e;
+  --cin-green-deep: #005c3a;
+  --cin-green-dim: rgba(0, 121, 78, 0.10);
+  --cin-red: #d92c22;
+  --cin-red-dim: rgba(217, 44, 34, 0.08);
+  --cin-amber: #a86a00;
+
+  --cin-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --cin-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  --cin-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  background: var(--cin-bg);
+  color: var(--cin-text);
+}
+
+body.cinema ::selection {
+  background: var(--cin-green-deep);
+  color: #fff;
+}
+
+html:has(body.cinema) { color-scheme: light; }
+
+/* Anchor jumps clear the sticky header */
+html:has(body.cinema) { scroll-padding-top: 96px; }
+
+/* Kill the light/dark toggle — cinema is the only look now */
+body.cinema [data-theme-toggle] { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   1. Base typography
+   -------------------------------------------------------------------------- */
+body.cinema {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body.cinema h1,
+body.cinema h2,
+body.cinema h3,
+body.cinema .section-title {
+  color: var(--cin-text);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+/* Mono HUD eyebrow labels: "01 — ALERT CENTRE" */
+body.cinema .eyebrow,
+body.cinema .impact__eyebrow {
+  font-family: var(--cin-font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cin-green);
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+body.cinema .eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--cin-green);
+  flex: none;
+}
+
+body.cinema .section-title {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+body.cinema .section-lede,
+body.cinema p {
+  color: var(--cin-muted);
+}
+
+body.cinema .muted { color: var(--cin-faint) !important; }
+
+body.cinema a { color: var(--cin-green); }
+body.cinema a:hover { color: #c0251c; }
+
+body.cinema .text-gradient {
+  background: linear-gradient(92deg, #00794e 10%, #00a35f 60%, #11150f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. Emergency bar & ticker
+   -------------------------------------------------------------------------- */
+body.cinema .emergency-bar {
+  background: #10120f;
+  border-bottom: 1px solid #10120f;
+  color: #8f9a90;
+}
+
+body.cinema .emergency-bar strong { color: #ff5a4e; }
+body.cinema .emergency-bar a {
+  color: #00d473;
+  font-family: var(--cin-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+body.cinema .pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cin-red);
+  box-shadow: 0 0 0 0 rgba(255, 68, 56, 0.6);
+  animation: cin-rec 1.6s infinite;
+}
+
+@keyframes cin-rec {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 68, 56, 0.55); }
+  70%  { box-shadow: 0 0 0 8px rgba(255, 68, 56, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 68, 56, 0); }
+}
+
+body.cinema .emergency-bar__links {
+  gap: 1.4rem;
+}
+
+body.cinema .emergency-bar__links a {
+  white-space: nowrap;
+}
+
+body.cinema .emergency-bar p,
+body.cinema .emergency-bar__inner {
+  white-space: nowrap;
+}
+
+body.cinema .ticker {
+  background: #0d0f0c;
+  border-bottom: 1px solid rgba(0, 194, 110, 0.16);
+}
+
+body.cinema .ticker__label {
+  color: #ff5a4e;
+  font-family: var(--cin-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+body.cinema .ticker__item {
+  color: #8f9a90;
+  border-left-color: rgba(255, 255, 255, 0.14);
+}
+
+body.cinema .ticker__item strong { color: #f1f4f0; }
+
+body.cinema .dot--severe { background: var(--cin-red); box-shadow: 0 0 6px rgba(255,68,56,.8); }
+body.cinema .dot--warning { background: var(--cin-amber); box-shadow: 0 0 6px rgba(255,178,36,.7); }
+body.cinema .dot--info { background: var(--cin-green); box-shadow: 0 0 6px rgba(0,194,110,.7); }
+
+/* --------------------------------------------------------------------------
+   3. Header
+   -------------------------------------------------------------------------- */
+body.cinema .site-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cin-border);
+}
+
+body.cinema .brand__name {
+  color: var(--cin-text);
+  font-family: var(--cin-font-mono);
+  letter-spacing: 0.3em;
+  font-weight: 600;
+}
+
+body.cinema .brand__sub {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+body.cinema .primary-nav a {
+  color: var(--cin-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+body.cinema .primary-nav a:hover {
+  color: var(--cin-text);
+  background: var(--cin-surface-2);
+}
+
+body.cinema .primary-nav a[aria-current="page"] {
+  color: var(--cin-green);
+  box-shadow: inset 0 -2px 0 var(--cin-green);
+  background: transparent;
+}
+
+body.cinema .nav-dg__btn,
+body.cinema .nav-more__btn {
+  color: var(--cin-muted);
+  white-space: nowrap;
+}
+
+body.cinema .nav-dg__btn:hover,
+body.cinema .nav-more__btn:hover {
+  color: var(--cin-text);
+}
+
+body.cinema .nav-dg__menu,
+body.cinema .nav-more__menu,
+body.cinema .nav-dg__submenu {
+  background: #ffffff;
+  border: 1px solid var(--cin-border);
+  box-shadow: 0 28px 56px -30px rgba(17, 21, 15, 0.35);
+}
+
+body.cinema .nav-dg__menu a,
+body.cinema .nav-more__menu a,
+body.cinema .nav-dg__submenu a {
+  color: var(--cin-muted);
+}
+
+body.cinema .nav-dg__menu a:hover,
+body.cinema .nav-more__menu a:hover,
+body.cinema .nav-dg__submenu a:hover {
+  color: var(--cin-text);
+  background: var(--cin-surface-2);
+}
+
+body.cinema .nav-dg__label,
+body.cinema .nav-more__label {
+  color: var(--cin-green);
+  font-family: var(--cin-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+body.cinema .icon-btn {
+  color: var(--cin-muted);
+  border: 1px solid transparent;
+}
+
+body.cinema .icon-btn:hover {
+  color: var(--cin-text);
+  background: var(--cin-surface-2);
+}
+
+body.cinema .icon-btn .icon { stroke: currentColor; }
+
+/* --------------------------------------------------------------------------
+   4. Buttons
+   -------------------------------------------------------------------------- */
+body.cinema .btn {
+  font-family: var(--cin-font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.25s var(--cin-ease);
+}
+
+body.cinema .btn--primary {
+  background: var(--cin-green-deep);
+  border: 1px solid var(--cin-green-deep);
+  color: #fff;
+}
+
+body.cinema .btn--primary:hover {
+  background: var(--cin-green);
+  border-color: var(--cin-green);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(0, 121, 78, 0.35);
+}
+
+body.cinema .btn--ghost {
+  background: transparent;
+  border: 1px solid var(--cin-border-strong);
+  color: var(--cin-text);
+}
+
+body.cinema .btn--ghost:hover {
+  border-color: var(--cin-green);
+  color: var(--cin-green);
+  background: var(--cin-green-dim);
+}
+
+body.cinema .btn--white,
+body.cinema .btn--light {
+  background: #f1f4f0;
+  border: 1px solid #f1f4f0;
+  color: #080a08;
+}
+
+body.cinema .btn--white:hover,
+body.cinema .btn--light:hover {
+  background: transparent;
+  color: var(--cin-text);
+  border-color: var(--cin-text);
+}
+
+body.cinema .btn--danger {
+  background: var(--cin-red);
+  border: 1px solid var(--cin-red);
+  color: #fff;
+}
+
+body.cinema .btn--danger:hover {
+  background: #e0342a;
+  border-color: #e0342a;
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(217, 44, 34, 0.35);
+}
+
+body.cinema .btn--secondary {
+  background: var(--cin-surface-2);
+  border: 1px solid var(--cin-border-strong);
+  color: var(--cin-text);
+}
+
+body.cinema .header-cta {
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero — ops monitor / situation room
+   The heroes keep the original dark cinematic palette.
+   -------------------------------------------------------------------------- */
+body.cinema .hero,
+body.cinema .page-hero,
+body.cinema .page-head {
+  --cin-bg: #080a08; --cin-bg-2: #0c0f0c;
+  --cin-surface: #111511; --cin-surface-2: #151a15;
+  --cin-border: #232923; --cin-border-strong: #333b33;
+  --cin-text: #f1f4f0; --cin-muted: #8f9a90; --cin-faint: #5b675c;
+  --cin-green: #00c26e; --cin-green-deep: #008751; --cin-green-dim: rgba(0, 194, 110, 0.14);
+  --cin-red: #ff4438; --cin-red-dim: rgba(255, 68, 56, 0.12);
+  --cin-amber: #ffb224;
+  color: var(--cin-text);
+}
+
+body.cinema .hero {
+  position: relative;
+  background-color: #060806 !important;
+  border-bottom: 1px solid #232923;
+  overflow: hidden;
+}
+
+/* Darken the photo into a night-ops frame */
+body.cinema .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(6, 8, 6, 0.88) 0%, rgba(6, 8, 6, 0.72) 45%, rgba(6, 8, 6, 0.92) 100%),
+    radial-gradient(120% 90% at 20% 20%, rgba(0, 135, 81, 0.14) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Faint monitor grid */
+body.cinema .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 64px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.cinema .hero__inner { position: relative; z-index: 2; }
+
+body.cinema .hero h1 {
+  font-size: clamp(2.8rem, 6.8vw, 5.9rem);
+  font-weight: 800;
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.6rem;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+body.cinema .hero__lede {
+  font-size: clamp(1.02rem, 1.4vw, 1.25rem);
+  max-width: 44ch;
+  color: var(--cin-muted);
+}
+
+body.cinema .hero__trust li {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.cinema .hero__trust li .icon { color: var(--cin-green); }
+
+/* ---- Ops HUD frame ---- */
+.cin-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  font-family: var(--cin-font-mono);
+}
+
+.cin-hud__row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 clamp(1.2rem, 3vw, 2.4rem);
+  color: var(--cin-faint);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* HUD rows clear the chapter rail on wide screens */
+@media (min-width: 1360px) {
+  .cin-hud__row { padding-left: 96px; padding-right: 96px; }
+}
+
+@media (max-width: 640px) {
+  .cin-hud__id,
+  .cin-hud__row--bottom { display: none; }
+  .cin-hud__row { padding-inline: 1rem; font-size: 0.56rem; letter-spacing: 0.12em; }
+}
+
+.cin-hud__row--top { top: 1.1rem; }
+.cin-hud__row--bottom { bottom: 1.1rem; }
+
+.cin-hud__live {
+  color: var(--cin-red);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cin-hud__live .pulse-dot { width: 7px; height: 7px; }
+
+.cin-hud__tc { color: var(--cin-text); }
+
+/* Corner brackets — viewfinder */
+.cin-hud__corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(0, 194, 110, 0.55);
+}
+
+.cin-hud__corner--tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.cin-hud__corner--tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.cin-hud__corner--bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.cin-hud__corner--br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+/* Scroll cue */
+.cin-scrollcue {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 2.6rem;
+  font-family: var(--cin-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cin-faint);
+  text-decoration: none;
+}
+
+.cin-scrollcue:hover { color: var(--cin-green); }
+
+.cin-scrollcue__arrow {
+  display: inline-block;
+  animation: cin-drop 1.8s infinite var(--cin-ease);
+  font-size: 0.9rem;
+  color: var(--cin-green);
+}
+
+@keyframes cin-drop {
+  0%   { transform: translateY(-3px); opacity: 0; }
+  35%  { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(5px); opacity: 0; }
+}
+
+/* ---- Hero incident card (alert spotlight) ---- */
+body.cinema .alert-spotlight {
+  background: rgba(13, 16, 13, 0.92);
+  border: 1px solid var(--cin-border-strong);
+  border-top: 2px solid var(--cin-red);
+  border-radius: 2px;
+  box-shadow: 0 32px 64px -32px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+body.cinema .alert-spotlight h2 {
+  color: var(--cin-text);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+body.cinema .alert-spotlight p { color: var(--cin-muted); font-size: 0.92rem; }
+
+body.cinema .live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--cin-red-dim);
+  color: var(--cin-red);
+  border: 1px solid rgba(255, 68, 56, 0.4);
+  border-radius: 2px;
+  font-family: var(--cin-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+}
+
+body.cinema .alert-spotlight__meta dt {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+body.cinema .alert-spotlight__meta dd {
+  color: var(--cin-text);
+  font-family: var(--cin-font-mono);
+  font-size: 0.8rem;
+}
+
+body.cinema .hero-sim-note a { color: var(--cin-faint); }
+
+/* Chapter rail — fixed left index, BRAVIQ-style */
+.cin-rail {
+  position: fixed;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--cin-font-mono);
+}
+
+.cin-rail a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--cin-faint);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.cin-rail__label {
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.2s, max-width 0.25s var(--cin-ease);
+}
+
+.cin-rail a:hover .cin-rail__label {
+  opacity: 1;
+  max-width: 9em;
+}
+
+.cin-rail a:hover { opacity: 1; color: var(--cin-text); }
+
+.cin-rail__num { color: inherit; }
+
+.cin-rail__tick {
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.2s var(--cin-ease), background 0.2s;
+}
+
+.cin-rail a:hover .cin-rail__tick {
+  width: 30px;
+  background: var(--cin-green);
+}
+
+.cin-rail a.is-active { opacity: 1; color: var(--cin-green); }
+
+@media (max-width: 1359px) {
+  .cin-rail { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   6. Sections — numbered chapters
+   -------------------------------------------------------------------------- */
+body.cinema .section,
+body.cinema .impact {
+  background: var(--cin-bg);
+  position: relative;
+}
+
+body.cinema .section--alt,
+body.cinema .home .section--alt,
+body.cinema .impact {
+  background: var(--cin-bg-2);
+}
+
+body.cinema .section + .section,
+body.cinema .impact { border-top: 1px solid var(--cin-border); }
+
+body.cinema .section-head { margin-bottom: 2.6rem; }
+
+body.cinema .section-head .btn { flex: none; }
+
+/* Big ghost chapter numeral behind each section head */
+body.cinema .section-head__text { position: relative; }
+
+body.cinema .section-head__text::after {
+  content: attr(data-chapter);
+  position: absolute;
+  right: 0;
+  top: -0.6rem;
+  font-family: var(--cin-font-mono);
+  font-size: clamp(3rem, 6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(17, 21, 15, 0.08);
+  pointer-events: none;
+}
+
+body.cinema .brand-stripe { display: none; }
+
+/* --------------------------------------------------------------------------
+   7. Cards
+   -------------------------------------------------------------------------- */
+body.cinema .card {
+  background: var(--cin-surface);
+  border: 1px solid var(--cin-border);
+  border-radius: 2px;
+  transition: border-color 0.25s var(--cin-ease), transform 0.25s var(--cin-ease),
+    background 0.25s var(--cin-ease);
+}
+
+body.cinema .card:hover {
+  border-color: var(--cin-green);
+  background: var(--cin-surface-2);
+  transform: translateY(-3px);
+}
+
+body.cinema .card h3 {
+  color: var(--cin-text);
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+body.cinema .card p { color: var(--cin-muted); font-size: 0.9rem; }
+
+/* Action cards */
+body.cinema .action-card__icon {
+  background: var(--cin-green-dim);
+  border: 1px solid rgba(0, 121, 78, 0.3);
+  color: var(--cin-green);
+}
+
+body.cinema .action-card--danger .action-card__icon {
+  background: var(--cin-red-dim);
+  border-color: rgba(255, 68, 56, 0.35);
+  color: var(--cin-red);
+}
+
+body.cinema .action-card--blue .action-card__icon {
+  background: rgba(42, 102, 193, 0.1);
+  border-color: rgba(42, 102, 193, 0.3);
+  color: #2a66c1;
+}
+
+body.cinema .action-card--amber .action-card__icon {
+  background: rgba(255, 178, 36, 0.12);
+  border-color: rgba(255, 178, 36, 0.32);
+  color: var(--cin-amber);
+}
+
+body.cinema .action-card__link,
+body.cinema .guide-card__more {
+  color: var(--cin-green);
+  font-family: var(--cin-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.cinema .action-card:hover .action-card__link,
+body.cinema .guide-card:hover .guide-card__more {
+  color: #ffffff;
+}
+
+body.cinema .action-card:hover {
+  background: var(--cin-green);
+  border-color: var(--cin-green);
+}
+
+body.cinema .action-card:hover h3,
+body.cinema .action-card:hover p,
+body.cinema .action-card:hover .action-card__link {
+  color: #ffffff;
+}
+
+body.cinema .action-card:hover .action-card__icon {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+body.cinema .action-card--danger:hover {
+  background: var(--cin-red);
+  border-color: var(--cin-red);
+}
+
+/* Guide cards (preparedness) */
+body.cinema .guide-card {
+  --guide-bg: #ffffff !important;
+  --guide-fg: var(--cin-green) !important;
+}
+
+body.cinema .guide-card__art {
+  border-bottom: 1px solid var(--cin-border);
+  filter: saturate(0.9) contrast(1.03) brightness(1);
+  transition: filter 0.3s var(--cin-ease);
+}
+
+body.cinema .guide-card:hover .guide-card__art {
+  filter: saturate(1) contrast(1.06) brightness(1);
+}
+
+body.cinema .guide-card__credit {
+  background: rgba(6, 8, 6, 0.85);
+  color: #939d94;
+  font-family: var(--cin-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.cinema .guide-card:hover .guide-card__more {
+  color: var(--cin-green);
+}
+
+/* Zone cards */
+body.cinema .zone-card h3 .icon { color: var(--cin-green); }
+
+body.cinema .zone-card__contact a {
+  color: var(--cin-muted);
+  font-family: var(--cin-font-mono);
+  font-size: 0.78rem;
+}
+
+body.cinema .zone-card__contact a:hover { color: var(--cin-green); }
+
+/* News cards */
+body.cinema .news-item__thumb {
+  border-bottom: 1px solid var(--cin-border);
+  filter: saturate(0.9) brightness(1);
+  transition: filter 0.3s var(--cin-ease);
+}
+
+body.cinema .news-item:hover .news-item__thumb {
+  filter: saturate(1) brightness(1);
+}
+
+body.cinema .news-item time,
+body.cinema .news-item .meta,
+body.cinema .news-item__meta {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Resource cards */
+body.cinema .resource__icon {
+  background: var(--cin-green-dim);
+  border: 1px solid rgba(0, 121, 78, 0.3);
+  color: var(--cin-green);
+}
+
+body.cinema .resource__title { color: var(--cin-text); }
+
+body.cinema .resource__meta {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.7rem;
+}
+
+body.cinema .resource .icon:last-child { color: var(--cin-green); }
+
+/* --------------------------------------------------------------------------
+   8. Impact band — big dashboard numerals
+   -------------------------------------------------------------------------- */
+body.cinema .impact {
+  border-top: 1px solid var(--cin-border);
+  border-bottom: 1px solid var(--cin-border);
+  background:
+    radial-gradient(90% 120% at 80% 0%, rgba(0, 135, 81, 0.1) 0%, transparent 60%),
+    var(--cin-bg-2);
+}
+
+body.cinema .impact-stat {
+  border-left: 2px solid var(--cin-border-strong);
+  padding-left: 1.4rem;
+}
+
+body.cinema .impact-stat:hover { border-left-color: var(--cin-green); }
+
+body.cinema .stat__value,
+body.cinema .home .impact .stat__value {
+  color: var(--cin-text);
+  font-family: var(--cin-font-mono);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+body.cinema .stat__value small { color: var(--cin-green); }
+
+body.cinema .stat__label {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 0.7rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Forms — alert signup
+   -------------------------------------------------------------------------- */
+body.cinema .callout {
+  background:
+    radial-gradient(100% 140% at 0% 0%, rgba(0, 135, 81, 0.16) 0%, transparent 55%),
+    var(--cin-surface);
+  border: 1px solid var(--cin-border-strong);
+  border-radius: 2px;
+}
+
+body.cinema .callout h2 { color: var(--cin-text); }
+body.cinema .callout p { color: var(--cin-muted); }
+
+body.cinema .input,
+body.cinema .select,
+body.cinema .textarea {
+  background: #ffffff;
+  border: 1px solid var(--cin-border-strong);
+  color: var(--cin-text);
+  border-radius: 2px;
+  font-family: var(--cin-font-mono);
+  font-size: 0.88rem;
+}
+
+body.cinema .input:focus,
+body.cinema .select:focus,
+body.cinema .textarea:focus {
+  border-color: var(--cin-green);
+  outline: 2px solid rgba(0, 121, 78, 0.35);
+  outline-offset: 0;
+}
+
+body.cinema .field__label {
+  color: var(--cin-muted);
+  font-family: var(--cin-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.cinema .req { color: var(--cin-red); }
+
+body.cinema .select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--cin-green) 50%),
+    linear-gradient(135deg, var(--cin-green) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 2px), calc(100% - 13px) calc(50% - 2px);
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Search drawer */
+body.cinema .site-search { background: #ffffff; border-bottom: 1px solid var(--cin-border); }
+body.cinema .search-form .input { background: #f6f8f5; }
+
+/* --------------------------------------------------------------------------
+   10. Footer
+   -------------------------------------------------------------------------- */
+body.cinema .site-footer {
+  background: var(--cin-bg-2);
+  border-top: 1px solid var(--cin-border);
+  color: var(--cin-muted);
+}
+
+body.cinema .site-footer a {
+  color: var(--cin-muted);
+  font-size: 0.85rem;
+}
+
+body.cinema .site-footer a:hover { color: var(--cin-green); }
+
+body.cinema .site-footer h2,
+body.cinema .site-footer h3,
+body.cinema .footer-heading,
+body.cinema .site-footer .footer-title {
+  color: var(--cin-text);
+  font-family: var(--cin-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+body.cinema .site-footer small,
+body.cinema .footer-bottom,
+body.cinema .site-footer .copyright {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+}
+
+/* --------------------------------------------------------------------------
+   11. Interior pages (alerts, news, about, prepare, report…)
+   -------------------------------------------------------------------------- */
+body.cinema .page-hero,
+body.cinema .page-head {
+  background:
+    linear-gradient(180deg, rgba(6, 8, 6, 0.6), rgba(6, 8, 6, 0.92)),
+    radial-gradient(110% 100% at 15% 0%, rgba(0, 135, 81, 0.18) 0%, transparent 55%),
+    #0a0d0a;
+  border-bottom: 1px solid var(--cin-border);
+  color: var(--cin-text);
+}
+
+body.cinema .page-hero h1,
+body.cinema .page-head h1 {
+  color: var(--cin-text);
+  font-size: clamp(2.2rem, 5.4vw, 4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+body.cinema .page-hero .eyebrow::before,
+body.cinema .page-head .eyebrow::before { background: var(--cin-red); }
+body.cinema .page-hero .eyebrow,
+body.cinema .page-head .eyebrow { color: var(--cin-red); }
+
+body.cinema .crumbs,
+body.cinema .breadcrumb {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.cinema .crumbs a,
+body.cinema .breadcrumb a { color: var(--cin-muted); }
+
+body.cinema table,
+body.cinema .table {
+  border-color: var(--cin-border);
+}
+
+body.cinema th {
+  color: var(--cin-faint);
+  font-family: var(--cin-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.cinema td { color: var(--cin-muted); border-color: var(--cin-border); }
+
+body.cinema blockquote,
+body.cinema .quote {
+  border-left: 2px solid var(--cin-green);
+  color: var(--cin-muted);
+}
+
+body.cinema .alert-card,
+body.cinema .alert-item,
+body.cinema .alert-row {
+  border: 1px solid var(--cin-border);
+  border-radius: 2px;
+  background: var(--cin-surface);
+}
+
+body.cinema .tag,
+body.cinema .pill,
+body.cinema .badge {
+  font-family: var(--cin-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+body.cinema .tag--severe,
+body.cinema .pill--severe,
+body.cinema .badge--severe,
+body.cinema .severe {
+  background: var(--cin-red-dim);
+  color: var(--cin-red);
+  border: 1px solid rgba(255, 68, 56, 0.35);
+}
+
+body.cinema .tag--warning,
+body.cinema .pill--warning,
+body.cinema .badge--warning,
+body.cinema .warning {
+  background: rgba(255, 178, 36, 0.12);
+  color: var(--cin-amber);
+  border: 1px solid rgba(255, 178, 36, 0.35);
+}
+
+body.cinema .tag--info,
+body.cinema .pill--info,
+body.cinema .badge--info,
+body.cinema .info {
+  background: var(--cin-green-dim);
+  color: var(--cin-green);
+  border: 1px solid rgba(0, 194, 110, 0.35);
+}
+
+/* Map tiles render naturally on the white theme (Leaflet on interior pages) */
+body.cinema .leaflet-container {
+  background: #eef2ee !important;
+  filter: none;
+}
+
+body.cinema .leaflet-popup-content-wrapper,
+body.cinema .leaflet-popup-tip {
+  background: #ffffff;
+  color: var(--cin-text);
+  border-radius: 2px;
+}
+
+/* Generic utility overrides for any leftover light surfaces */
+body.cinema .surface,
+body.cinema .panel,
+body.cinema .box {
+  background: var(--cin-surface);
+  border: 1px solid var(--cin-border);
+  color: var(--cin-muted);
+}
+
+body.cinema hr { border-color: var(--cin-border); }
+
+body.cinema img { color-scheme: light; }
+
+/* Reveal animation compatibility — never leave content invisible */
+body.cinema .reveal { opacity: 1 !important; transform: none !important; }
+
+/* Skip link stays accessible */
+body.cinema .skip-link:focus {
+  background: var(--cin-green-deep);
+  color: #ffffff;
+}
+
+/* Focus visibility (WCAG) */
+body.cinema :focus-visible {
+  outline: 2px solid var(--cin-green);
+  outline-offset: 2px;
+}
